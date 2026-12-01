@@ -5,37 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Oyun Fikirleri - Programlar Sitesi</title>
     <style>
-        body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #14211d; background: #fff; margin: 0; padding: 0 1rem 3rem; max-width: 60rem; margin-inline: auto; }
+        body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #14211d; background: #fff; margin: 0 auto; padding: 0 1rem 3rem; max-width: 60rem; }
         a { color: #0b5e4d; }
         :focus-visible { outline: 3px solid #0b5e4d; outline-offset: 3px; }
         .kutu { border: 1px solid #b9c0ca; border-radius: 10px; padding: 1.25rem; margin: 1.25rem 0; background: #f6f8fb; }
-        .fikir { border: 2px solid #3c4a46; border-radius: 10px; padding: 1.25rem; margin: 1.25rem 0; background: #fff; }
-        .fikir h3 { margin-top: 0; }
-        .meta { color: #3c4a46; font-size: 0.95rem; margin: 0.25rem 0; }
+        .fikir-listesi { margin: 0; }
+        .fikir { border: 1px solid #b9c0ca; border-left: 6px solid #0b5e4d; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; background: #fff; }
+        .fikir h4 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+        .meta { color: #3c4a46; font-size: 0.95rem; margin: 0.25rem 0 0.75rem; }
+        .aciklama { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 0.75rem; }
+        .puan-satiri { font-weight: 700; margin: 0 0 0.5rem; }
         .alan { margin-bottom: 1rem; }
         label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
-        input[type="text"], textarea, select { width: 100%; font: inherit; padding: 0.6rem; border: 2px solid #3c4a46; border-radius: 8px; box-sizing: border-box; background: #fff; color: inherit; }
+        input[type="text"], textarea, select { width: 100%; font: inherit; padding: 0.6rem; border: 2px solid #3c4a46; border-radius: 8px; box-sizing: border-box; background: #fff; color: inherit; min-height: 44px; }
         select { width: auto; }
-        .ipucu { display: block; font-size: 0.9rem; color: #3c4a46; margin-top: 0.25rem; }
-        button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 8px; border: 2px solid #0b5e4d; background: #0b5e4d; color: #fff; cursor: pointer; }
+        [aria-invalid="true"] { border-color: #8a1c1c !important; border-style: dashed !important; }
+        .hata-metin { display: block; margin-top: 0.3rem; color: #8a1c1c; font-weight: 700; }
+        button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; min-height: 44px; border-radius: 8px; border: 2px solid #0b5e4d; background: #0b5e4d; color: #fff; cursor: pointer; }
         button.ikincil { background: #fff; color: #0b5e4d; }
         button[aria-pressed="true"] { background: #14211d; border-color: #14211d; color: #fff; text-decoration: underline; }
-        button[disabled] { opacity: 0.6; cursor: not-allowed; }
-        .oylar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
-        .yorum { border-top: 1px solid #b9c0ca; padding: 0.6rem 0; }
-        .yorum p { margin: 0.2rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-        .aciklama { white-space: pre-wrap; overflow-wrap: anywhere; }
+        button[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+        .oylar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0.75rem; }
+        details > summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; min-height: 44px; box-sizing: border-box; }
+        details[open] > summary { margin-bottom: 0.75rem; }
+        .yorumlar { margin: 0 0 1rem; }
+        .yorumlar .yorum { border-top: 1px solid #b9c0ca; padding: 0.6rem 0; }
+        .yorumlar p { margin: 0.2rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .yorumlar .meta { margin: 0.2rem 0; }
+        .arac { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+        .arac .alan, .arac p { margin: 0; }
         .hata { border: 2px solid #8a1c1c; color: #8a1c1c; padding: 0.6rem; border-radius: 8px; background: #fff; font-weight: 600; }
         .tamam { border: 2px solid #0b5e4d; color: #0b5e4d; padding: 0.6rem; border-radius: 8px; background: #fff; font-weight: 600; }
-        .gorunmez { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
         nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; }
-        .atla { position: absolute; left: 0; top: 0; transform: translateY(-150%); background: #0b5e4d; color: #fff; padding: 0.6rem 1rem; }
+        .atla { position: absolute; left: 0; top: 0; transform: translateY(-150%); background: #0b5e4d; color: #fff; padding: 0.6rem 1rem; z-index: 10; }
         .atla:focus { transform: translateY(0); }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media (forced-colors: active) { .fikir { border-left-color: CanvasText; } }
     </style>
 </head>
 <body>
     <a class="atla" href="#icerik">Ana içeriğe geç</a>
+    <a class="atla" href="#liste-baslik">Fikir listesine geç</a>
+    <a class="atla" id="atla-gonder" href="#gonder-baslik" hidden>Yeni fikir formuna geç</a>
 
     <header>
         <h1>Programlar Sitesi</h1>
@@ -49,142 +60,138 @@
         </nav>
     </header>
 
-    <main id="icerik">
-        <h2>Oyun Fikirleri</h2>
+    <main id="icerik" tabindex="-1" aria-labelledby="sayfa-baslik">
+        <h2 id="sayfa-baslik">Oyun Fikirleri</h2>
         <p>Aklınızdaki oyun fikirlerini paylaşın, başkalarının fikirlerini beğenin veya yorumlayın. Fikirler onay beklemeden yayınlanır. Bu sayfada e-posta ve parola yoktur; yalnızca bir takma ad kullanılır.</p>
 
-        <!-- Duyuru bölgeleri -->
         <div id="duyuru" role="status" aria-live="polite" aria-atomic="true"></div>
         <div id="hata-duyuru" role="alert" aria-atomic="true"></div>
 
         <section id="kullanici-bolumu" aria-labelledby="kullanici-baslik" class="kutu" hidden>
-            <h3 id="kullanici-baslik">Takma ad seçin</h3>
+            <h3 id="kullanici-baslik" tabindex="-1">Takma ad seçin</h3>
             <p>İlk ziyaretiniz için 3 ile 24 karakter arasında bir takma ad belirleyin. Takma ad başkası tarafından alınmış olmamalıdır (büyük-küçük harf fark etmez). Bu bir hesap doğrulaması değildir; bu tarayıcıda saklanır.</p>
             <form id="kullanici-formu" novalidate>
                 <div class="alan">
-                    <label for="takma-ad">Takma ad (3-24 karakter)</label>
-                    <input type="text" id="takma-ad" maxlength="24" autocomplete="nickname" aria-describedby="takma-ad-ipucu">
-                    <span id="takma-ad-ipucu" class="ipucu">Örnek: OyunSever34</span>
+                    <label for="takma-ad">Takma ad (3-24 karakter, zorunlu)</label>
+                    <input type="text" id="takma-ad" maxlength="24" required autocomplete="nickname">
                 </div>
                 <button type="submit" id="kullanici-btn">Takma adı kaydet</button>
             </form>
         </section>
 
-        <section id="oturum-bilgi" class="kutu" hidden aria-label="Kullanıcı bilgisi">
-            <p>Şu anki takma adınız: <strong id="mevcut-ad"></strong></p>
+        <section id="oturum-bilgi" hidden aria-label="Kullanıcı bilgisi">
+            <p>Takma adınız: <strong id="mevcut-ad"></strong></p>
         </section>
 
         <section id="fikir-gonder-bolumu" aria-labelledby="gonder-baslik" class="kutu" hidden>
-            <h3 id="gonder-baslik">Yeni fikir gönder</h3>
-            <form id="fikir-formu" novalidate>
-                <div class="alan">
-                    <label for="fikir-baslik">Fikir başlığı (3-100 karakter)</label>
-                    <input type="text" id="fikir-baslik" maxlength="100">
-                </div>
-                <div class="alan">
-                    <label for="fikir-aciklama">Açıklama (10-3000 karakter)</label>
-                    <textarea id="fikir-aciklama" rows="6" maxlength="3000" aria-describedby="aciklama-sayac"></textarea>
-                    <span id="aciklama-sayac" class="ipucu">0 / 3000 karakter</span>
-                </div>
-                <button type="submit" id="fikir-btn">Fikri gönder</button>
-            </form>
+            <h3 id="gonder-baslik" tabindex="-1">Yeni fikir gönder</h3>
+            <details id="gonder-detay">
+                <summary>Fikir formunu aç</summary>
+                <form id="fikir-formu" novalidate>
+                    <div class="alan">
+                        <label for="fikir-baslik">Fikir başlığı (3-100 karakter, zorunlu)</label>
+                        <input type="text" id="fikir-baslik" maxlength="100" required>
+                    </div>
+                    <div class="alan">
+                        <label for="fikir-aciklama">Açıklama (10-3000 karakter, zorunlu)</label>
+                        <textarea id="fikir-aciklama" rows="6" maxlength="3000" required></textarea>
+                    </div>
+                    <button type="submit" id="fikir-btn">Fikri gönder</button>
+                </form>
+            </details>
         </section>
 
         <section aria-labelledby="liste-baslik">
-            <h3 id="liste-baslik">Fikirler</h3>
-            <div class="alan">
-                <label for="siralama">Sıralama</label>
-                <select id="siralama">
-                    <option value="puan-azalan" selected>En yüksek puan</option>
-                    <option value="puan-artan">En düşük puan</option>
-                    <option value="yeni">En yeni</option>
-                    <option value="eski">En eski</option>
-                </select>
+            <h3 id="liste-baslik" tabindex="-1">Fikirler</h3>
+            <div class="arac">
+                <div class="alan">
+                    <label for="siralama">Sıralama</label>
+                    <select id="siralama">
+                        <option value="puan-azalan" selected>En yüksek puan</option>
+                        <option value="puan-artan">En düşük puan</option>
+                        <option value="yeni">En yeni</option>
+                        <option value="eski">En eski</option>
+                    </select>
+                </div>
+                <p id="liste-durum"></p>
             </div>
-            <div id="liste-durum" aria-live="polite"></div>
-            <div id="liste"></div>
+            <div id="liste" aria-busy="true"></div>
         </section>
     </main>
-
-    <footer>
-        <p><a href="index.html">Ana sayfaya</a> dönmek için tıklayabilirsiniz.</p>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
     <script>
     (function () {
         'use strict';
 
-        /* ================= AYARLAR =================
-           Tablo/sütun adları aşağıda tek yerde toplandı.
-           Adlar, bildirdiğiniz gerçek şemaya göre ayarlanmıştır. */
         var SUPABASE_URL = 'https://efyscthgstvozcqadjjd.supabase.co';
         var SUPABASE_KEY = 'sb_publishable_qmnUCRDhPG7HNEN0ZS6Syg_4NpjR7wJ';
 
-        var T = {
-            kullanici: 'fikir_kullanicilari',
-            fikir: 'oyun_fikirleri',
-            yorum: 'fikir_yorumlari',
-            oy: 'fikir_oylari',
-            puan: 'fikir_puanlari',
-            rpc: 'fikir_oyu_ver'
-        };
+        var T = { kullanici: 'fikir_kullanicilari', fikir: 'oyun_fikirleri', yorum: 'fikir_yorumlari', oy: 'fikir_oylari', puan: 'fikir_puanlari', rpc: 'fikir_oyu_ver' };
         var C = {
             kullanici: { id: 'id', ad: 'nickname' },
             fikir: { kullanici: 'kullanici_id', baslik: 'baslik', aciklama: 'aciklama' },
             yorum: { id: 'id', fikir: 'fikir_id', kullanici: 'kullanici_id', metin: 'yorum', tarih: 'olusturulma_tarihi' },
             oy: { fikir: 'fikir_id', kullanici: 'kullanici_id', deger: 'oy' },
-            /* fikir_puanlari view sütunları */
             puan: { id: 'id', baslik: 'baslik', aciklama: 'aciklama', kullanici: 'kullanici_id', ad: 'nickname', tarih: 'olusturulma_tarihi', durum: 'durum', begeni: 'begeni', begenmeme: 'begenmeme', toplam: 'puan' },
-            /* RPC parametre adları */
             rpc: { fikir: 'p_fikir_id', kullanici: 'p_kullanici_id', deger: 'p_oy' }
         };
         var DURUMLAR = ['Değerlendirilmedi', 'İnceleniyor', 'Kabul edildi', 'Reddedildi', 'Geliştirmeye başlandı', 'Geliştiriliyor', 'Tamamlandı'];
-        var LS_ID = 'fikir_kullanici_uuid';
-        var LS_AD = 'fikir_kullanici_adi';
-        var LS_OYLAR = 'fikir_oylarim';
+        var LS_ID = 'fikir_kullanici_uuid', LS_AD = 'fikir_kullanici_adi', LS_OYLAR = 'fikir_oylarim';
 
         var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         var $ = function (id) { return document.getElementById(id); };
-
-        var state = { uid: null, ad: null, fikirler: [], yorumlar: {}, oylarim: {}, mesgul: {} };
+        var state = { uid: null, ad: null, fikirler: [], yorumlar: {}, oylarim: {}, mesgul: {}, acik: {} };
 
         /* ---------- Yardımcılar ---------- */
-        function ls(anahtar, deger) {
-            try {
-                if (deger === undefined) return localStorage.getItem(anahtar);
-                localStorage.setItem(anahtar, deger);
-            } catch (e) { return null; }
+        function ls(k, v) {
+            try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
         }
         function uuid() {
             if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
             return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-                var r = Math.random() * 16 | 0;
-                return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+                var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
             });
         }
-        function el(etiket, ozellikler, metin) {
-            var e = document.createElement(etiket);
-            if (ozellikler) Object.keys(ozellikler).forEach(function (k) { e.setAttribute(k, ozellikler[k]); });
-            if (metin !== undefined && metin !== null) e.textContent = metin;
+        function el(tag, attrs, text) {
+            var e = document.createElement(tag);
+            if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+            if (text !== undefined && text !== null) e.textContent = text;
             return e;
         }
-        function tarih(s) {
+        function tarihYaz(s) {
             var d = new Date(s);
-            if (isNaN(d)) return 'Tarih bilinmiyor';
+            if (isNaN(d)) return 'tarih bilinmiyor';
             return d.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
+        }
+        function zaman(s) {
+            var t = el('time', { datetime: String(s) }, tarihYaz(s));
+            return t;
         }
         function duyur(metin, hata) {
             var bolge = hata ? $('hata-duyuru') : $('duyuru');
-            $('duyuru').textContent = '';
-            $('hata-duyuru').textContent = '';
+            $('duyuru').textContent = ''; $('hata-duyuru').textContent = '';
             var p = el('p', { 'class': hata ? 'hata' : 'tamam' }, metin);
-            setTimeout(function () { bolge.textContent = ''; bolge.appendChild(p); }, 50);
+            setTimeout(function () { bolge.textContent = ''; bolge.appendChild(p); }, 60);
         }
+        function alanHata(girdi, msg) {
+            var id = girdi.id + '-hata';
+            var h = $(id);
+            if (!msg) {
+                if (h) h.remove();
+                girdi.removeAttribute('aria-invalid'); girdi.removeAttribute('aria-describedby');
+                return;
+            }
+            if (!h) { h = el('span', { id: id, 'class': 'hata-metin' }); girdi.parentNode.appendChild(h); }
+            h.textContent = 'Hata: ' + msg;
+            girdi.setAttribute('aria-invalid', 'true');
+            girdi.setAttribute('aria-describedby', id);
+            girdi.focus();
+        }
+        function temizleyici(girdi) { girdi.addEventListener('input', function () { alanHata(girdi, null); }); }
         function hataMesaji(err, islem) {
             if (!err) return islem + ' sırasında bilinmeyen bir hata oluştu.';
-            var kod = err.code || '';
-            var msg = (err.message || '').toLowerCase();
+            var kod = err.code || '', msg = (err.message || '').toLowerCase();
             if (kod === '23505' || msg.indexOf('duplicate') > -1 || msg.indexOf('unique') > -1) return 'Bu takma ad zaten alınmış. Lütfen başka bir takma ad seçin.';
             if (kod === '23514' || msg.indexOf('check constraint') > -1) return 'Girdiğiniz bilgi izin verilen uzunluk veya biçime uymuyor.';
             if (kod === '42501' || msg.indexOf('row-level security') > -1 || msg.indexOf('permission') > -1) return islem + ' için izniniz yok.';
@@ -193,7 +200,7 @@
             return islem + ' başarısız oldu. Lütfen biraz sonra tekrar deneyin.';
         }
         function kilitle(btn, kilit, etiket) {
-            btn.disabled = kilit;
+            btn.setAttribute('aria-disabled', kilit ? 'true' : 'false');
             if (etiket) btn.textContent = etiket;
         }
 
@@ -203,68 +210,65 @@
             $('kullanici-bolumu').hidden = adVar;
             $('oturum-bilgi').hidden = !adVar;
             $('fikir-gonder-bolumu').hidden = !adVar;
+            $('atla-gonder').hidden = !adVar;
             if (adVar) $('mevcut-ad').textContent = state.ad;
         }
 
         $('kullanici-formu').addEventListener('submit', async function (e) {
             e.preventDefault();
             if (state.mesgul.kullanici) return;
-            var ad = $('takma-ad').value.trim();
-            if (ad.length < 3 || ad.length > 24) {
-                duyur('Takma ad 3 ile 24 karakter arasında olmalıdır.', true);
-                $('takma-ad').focus();
-                return;
-            }
+            var girdi = $('takma-ad');
+            var ad = girdi.value.trim();
+            if (ad.length < 3 || ad.length > 24) { alanHata(girdi, 'Takma ad 3 ile 24 karakter arasında olmalıdır.'); return; }
             state.mesgul.kullanici = true;
             var btn = $('kullanici-btn');
             kilitle(btn, true, 'Kaydediliyor...');
+            duyur('Takma adınız kaydediliyor.');
             var yeniId = state.uid || uuid();
             var kayit = {}; kayit[C.kullanici.id] = yeniId; kayit[C.kullanici.ad] = ad;
             var r = await db.from(T.kullanici).insert(kayit);
             if (r.error) {
-                duyur(hataMesaji(r.error, 'Takma ad kaydı'), true);
-                $('takma-ad').focus();
+                var m = hataMesaji(r.error, 'Takma ad kaydı');
+                if (r.error.code === '23505') { alanHata(girdi, m); duyur('Takma ad kaydedilemedi.', true); }
+                else { duyur(m, true); girdi.focus(); }
             } else {
                 state.uid = yeniId; state.ad = ad;
                 ls(LS_ID, yeniId); ls(LS_AD, ad);
                 arayuzuGuncelle();
-                duyur('Takma adınız kaydedildi: ' + ad + '. Artık fikir gönderebilir, oy verebilir ve yorum yazabilirsiniz.');
-                $('fikir-baslik').focus();
                 await oylarimiYukle();
                 render();
+                $('gonder-baslik').focus();
+                duyur('Takma adınız kaydedildi: ' + ad + '. Yeni fikir gönderme bölümüne geçildi. Artık fikir gönderebilir, oy verebilir ve yorum yazabilirsiniz.');
             }
             kilitle(btn, false, 'Takma adı kaydet');
             state.mesgul.kullanici = false;
         });
 
         /* ---------- Fikir gönderme ---------- */
-        $('fikir-aciklama').addEventListener('input', function () {
-            $('aciklama-sayac').textContent = this.value.length + ' / 3000 karakter';
-        });
-
         $('fikir-formu').addEventListener('submit', async function (e) {
             e.preventDefault();
             if (state.mesgul.fikir) return;
-            var baslik = $('fikir-baslik').value.trim();
-            var aciklama = $('fikir-aciklama').value.trim();
-            if (baslik.length < 3 || baslik.length > 100) { duyur('Fikir başlığı 3 ile 100 karakter arasında olmalıdır.', true); $('fikir-baslik').focus(); return; }
-            if (aciklama.length < 10 || aciklama.length > 3000) { duyur('Açıklama 10 ile 3000 karakter arasında olmalıdır.', true); $('fikir-aciklama').focus(); return; }
+            var gb = $('fikir-baslik'), ga = $('fikir-aciklama');
+            var baslik = gb.value.trim(), aciklama = ga.value.trim();
+            if (baslik.length < 3 || baslik.length > 100) { alanHata(gb, 'Fikir başlığı 3 ile 100 karakter arasında olmalıdır.'); return; }
+            if (aciklama.length < 10 || aciklama.length > 3000) { alanHata(ga, 'Açıklama 10 ile 3000 karakter arasında olmalıdır.'); return; }
             state.mesgul.fikir = true;
             var btn = $('fikir-btn');
             kilitle(btn, true, 'Gönderiliyor...');
+            duyur('Fikriniz gönderiliyor.');
             var kayit = {}; kayit[C.fikir.kullanici] = state.uid; kayit[C.fikir.baslik] = baslik; kayit[C.fikir.aciklama] = aciklama;
             var r = await db.from(T.fikir).insert(kayit);
             if (r.error) {
                 duyur(hataMesaji(r.error, 'Fikir gönderme'), true);
             } else {
-                $('fikir-baslik').value = ''; $('fikir-aciklama').value = '';
-                $('aciklama-sayac').textContent = '0 / 3000 karakter';
-                duyur('Fikriniz başarıyla yayınlandı.');
+                gb.value = ''; ga.value = '';
                 await fikirleriYukle(false);
+                duyur('Fikriniz başarıyla yayınlandı. Fikir listesi güncellendi.');
             }
             kilitle(btn, false, 'Fikri gönder');
             state.mesgul.fikir = false;
         });
+        temizleyici($('takma-ad')); temizleyici($('fikir-baslik')); temizleyici($('fikir-aciklama'));
 
         /* ---------- Yükleme ---------- */
         async function oylarimiYukle() {
@@ -272,26 +276,28 @@
             try { state.oylarim = JSON.parse(ls(LS_OYLAR) || '{}') || {}; } catch (e) { state.oylarim = {}; }
             if (!state.uid) return;
             var r = await db.from(T.oy).select('*').eq(C.oy.kullanici, state.uid);
-            if (!r.error && r.data) {
-                r.data.forEach(function (o) { state.oylarim[o[C.oy.fikir]] = o[C.oy.deger]; });
-            }
+            if (!r.error && r.data) r.data.forEach(function (o) { state.oylarim[o[C.oy.fikir]] = o[C.oy.deger]; });
         }
 
         async function fikirleriYukle(ilk) {
-            if (ilk) { $('liste-durum').textContent = 'Fikirler yükleniyor...'; }
+            $('liste').setAttribute('aria-busy', 'true');
+            if (ilk) $('liste-durum').textContent = 'Fikirler yükleniyor...';
             var r = await db.from(T.puan).select('*').limit(300);
             if (r.error) {
                 $('liste-durum').textContent = '';
-                $('liste').textContent = '';
-                var p = el('p', { 'class': 'hata', role: 'alert' }, hataMesaji(r.error, 'Fikirleri yükleme'));
-                var b = el('button', { type: 'button' }, 'Tekrar dene');
+                var kap = $('liste'); kap.textContent = '';
+                kap.appendChild(el('p', { 'class': 'hata', role: 'alert' }, hataMesaji(r.error, 'Fikirleri yükleme')));
+                var b = el('button', { type: 'button' }, 'Fikirleri tekrar yükle');
                 b.addEventListener('click', function () { fikirleriYukle(true); });
-                $('liste').appendChild(p); $('liste').appendChild(b);
+                kap.appendChild(b);
+                $('liste').setAttribute('aria-busy', 'false');
                 return;
             }
             state.fikirler = r.data || [];
             await yorumlariYukle();
             render();
+            $('liste').setAttribute('aria-busy', 'false');
+            if (ilk) duyur(state.fikirler.length ? state.fikirler.length + ' fikir yüklendi.' : 'Fikirler yüklendi, henüz hiç fikir yok.');
         }
 
         async function yorumlariYukle() {
@@ -302,8 +308,7 @@
             if (r.error || !r.data) return;
             var kimlikler = {};
             r.data.forEach(function (y) { kimlikler[y[C.yorum.kullanici]] = true; });
-            var adlar = {};
-            var k = Object.keys(kimlikler);
+            var adlar = {}, k = Object.keys(kimlikler);
             if (k.length) {
                 var u = await db.from(T.kullanici).select('*').in(C.kullanici.id, k);
                 if (!u.error && u.data) u.data.forEach(function (x) { adlar[x[C.kullanici.id]] = x[C.kullanici.ad]; });
@@ -311,20 +316,16 @@
             r.data.forEach(function (y) {
                 var fid = y[C.yorum.fikir];
                 (state.yorumlar[fid] = state.yorumlar[fid] || []).push({
-                    id: y[C.yorum.id],
-                    metin: y[C.yorum.metin],
-                    ad: adlar[y[C.yorum.kullanici]] || 'Bilinmeyen kullanıcı',
-                    tarih: y[C.yorum.tarih]
+                    id: y[C.yorum.id], metin: y[C.yorum.metin],
+                    ad: adlar[y[C.yorum.kullanici]] || 'Bilinmeyen kullanıcı', tarih: y[C.yorum.tarih]
                 });
             });
         }
 
         /* ---------- Sıralama ve çizim ---------- */
         function sirala(liste) {
-            var m = $('siralama').value;
-            var P = C.puan;
-            var kopya = liste.slice();
-            kopya.sort(function (a, b) {
+            var m = $('siralama').value, P = C.puan;
+            return liste.slice().sort(function (a, b) {
                 var ta = new Date(a[P.tarih]).getTime() || 0, tb = new Date(b[P.tarih]).getTime() || 0;
                 var pa = Number(a[P.toplam]) || 0, pb = Number(b[P.toplam]) || 0;
                 if (m === 'puan-azalan') return (pb - pa) || (tb - ta);
@@ -332,140 +333,163 @@
                 if (m === 'eski') return ta - tb;
                 return tb - ta;
             });
-            return kopya;
         }
 
-        function render(odakId) {
+        function render() {
             var kap = $('liste');
             kap.textContent = '';
-            $('liste-durum').textContent = '';
             if (!state.fikirler.length) {
+                $('liste-durum').textContent = 'Henüz hiç fikir yok.';
                 kap.appendChild(el('p', null, 'Henüz hiç fikir paylaşılmamış. İlk fikri siz gönderin!'));
                 return;
             }
             var sirali = sirala(state.fikirler);
             $('liste-durum').textContent = sirali.length + ' fikir listeleniyor.';
-            sirali.forEach(function (f) { kap.appendChild(fikirKarti(f)); });
-            if (odakId) {
-                var h = document.getElementById(odakId);
-                if (h) h.focus();
-            }
+            var kutu = el('div', { 'class': 'fikir-listesi' });
+            sirali.forEach(function (f) { kutu.appendChild(fikirKarti(f)); });
+            kap.appendChild(kutu);
+        }
+
+        function butonYaz(btn, ad, sayi, basili, tur, baslik) {
+            btn.textContent = '';
+            if (basili) btn.appendChild(el('span', { 'aria-hidden': 'true' }, '✓ '));
+            btn.appendChild(document.createTextNode(ad + ' (' + sayi + ')'));
+            btn.setAttribute('aria-pressed', basili ? 'true' : 'false');
+        }
+
+        function oyGoster(kok, f) {
+            var P = C.puan, id = f[P.id];
+            var b = Number(f[P.begeni]) || 0, bm = Number(f[P.begenmeme]) || 0, t = Number(f[P.toplam]);
+            if (isNaN(t)) t = b - bm;
+            var oyum = state.oylarim[id], baslik = f[P.baslik] || '(Başlıksız)';
+            butonYaz(kok.querySelector('.beg'), 'Beğen', b, oyum === 1, 'beğeni', baslik);
+            butonYaz(kok.querySelector('.begme'), 'Beğenme', bm, oyum === -1, 'beğenmeme', baslik);
+            kok.querySelector('.puan-satiri').textContent = 'Puan: ' + t;
+            return t;
         }
 
         function fikirKarti(f) {
-            var P = C.puan;
-            var id = f[P.id];
-            var begeni = Number(f[P.begeni]) || 0, begenmeme = Number(f[P.begenmeme]) || 0, toplam = Number(f[P.toplam]);
-            if (isNaN(toplam)) toplam = begeni - begenmeme;
-            var oyum = state.oylarim[id];
+            var P = C.puan, id = f[P.id], baslik = f[P.baslik] || '(Başlıksız)';
+            var art = el('div', { id: 'fikir-' + id, 'class': 'fikir' });
+            art.appendChild(el('h4', { id: 'baslik-' + id }, baslik));
 
-            var art = el('article', { 'class': 'fikir', 'aria-labelledby': 'baslik-' + id });
-            art.appendChild(el('h4', { id: 'baslik-' + id }, f[P.baslik] || '(Başlıksız)'));
+            var meta = el('p', { 'class': 'meta' });
+            meta.appendChild(document.createTextNode('Gönderen: ' + (f[P.ad] || 'Bilinmeyen kullanıcı') + '. Tarih: '));
+            meta.appendChild(zaman(f[P.tarih]));
+            meta.appendChild(document.createTextNode('. Durum: ' + (f[P.durum] || DURUMLAR[0]) + '.'));
+            art.appendChild(meta);
             art.appendChild(el('p', { 'class': 'aciklama' }, f[P.aciklama] || ''));
-            art.appendChild(el('p', { 'class': 'meta' }, 'Gönderen: ' + (f[P.ad] || 'Bilinmeyen kullanıcı')));
-            art.appendChild(el('p', { 'class': 'meta' }, 'Tarih: ' + tarih(f[P.tarih])));
-            art.appendChild(el('p', { 'class': 'meta' }, 'Durum: ' + (f[P.durum] || DURUMLAR[0])));
-            art.appendChild(el('p', { 'class': 'meta' }, 'Beğeni: ' + begeni + ', Beğenmeme: ' + begenmeme + ', Toplam puan: ' + toplam));
+            art.appendChild(el('p', { 'class': 'puan-satiri' }));
 
-            var oylar = el('div', { 'class': 'oylar', role: 'group', 'aria-label': 'Oylama' });
-            var b1 = el('button', { type: 'button', id: 'beg-' + id, 'aria-pressed': oyum === 1 ? 'true' : 'false' }, oyum === 1 ? 'Beğendiniz' : 'Beğen');
-            var b2 = el('button', { type: 'button', id: 'begme-' + id, 'aria-pressed': oyum === -1 ? 'true' : 'false' }, oyum === -1 ? 'Beğenmediniz' : 'Beğenme');
-            b1.setAttribute('aria-label', (oyum === 1 ? 'Beğendiniz' : 'Beğen') + ': ' + (f[P.baslik] || ''));
-            b2.setAttribute('aria-label', (oyum === -1 ? 'Beğenmediniz' : 'Beğenme') + ': ' + (f[P.baslik] || ''));
-            b1.addEventListener('click', function () { oyVer(id, 1, 'beg-' + id); });
-            b2.addEventListener('click', function () { oyVer(id, -1, 'begme-' + id); });
+            var oylar = el('div', { 'class': 'oylar' });
+            var b1 = el('button', { type: 'button', 'class': 'beg' });
+            var b2 = el('button', { type: 'button', 'class': 'begme' });
+            b1.addEventListener('click', function () { oyVer(id, 1); });
+            b2.addEventListener('click', function () { oyVer(id, -1); });
             oylar.appendChild(b1); oylar.appendChild(b2);
             art.appendChild(oylar);
-            if (oyum === 1) art.appendChild(el('p', { 'class': 'meta' }, 'Önceki oyunuz: Beğeni.'));
-            if (oyum === -1) art.appendChild(el('p', { 'class': 'meta' }, 'Önceki oyunuz: Beğenmeme.'));
+            oyGoster(art, f);
 
             var yl = state.yorumlar[id] || [];
-            var bolum = el('section', { 'aria-labelledby': 'yorum-baslik-' + id });
-            bolum.appendChild(el('h5', { id: 'yorum-baslik-' + id }, 'Yorumlar (' + yl.length + ')'));
-            var liste = el('div', { id: 'yorumlar-' + id });
-            if (!yl.length) liste.appendChild(el('p', { 'class': 'meta' }, 'Bu fikre henüz yorum yapılmamış.'));
-            yl.forEach(function (y) { liste.appendChild(yorumOgesi(y)); });
-            bolum.appendChild(liste);
+            var detay = el('details', { id: 'detay-' + id });
+            if (state.acik[id]) detay.setAttribute('open', '');
+            detay.addEventListener('toggle', function () { state.acik[id] = detay.open; });
+            detay.appendChild(el('summary', { id: 'ozet-' + id }, 'Yorumlar (' + yl.length + ')'));
+            var ul = el('div', { id: 'yorumlar-' + id, 'class': 'yorumlar' });
+            if (!yl.length) ul.appendChild(el('p', { id: 'bos-' + id }, 'Bu fikre henüz yorum yapılmamış.'));
+            yl.forEach(function (y) { ul.appendChild(yorumOgesi(y)); });
+            detay.appendChild(ul);
 
             var form = el('form', { novalidate: 'novalidate' });
             var alan = el('div', { 'class': 'alan' });
-            alan.appendChild(el('label', { 'for': 'yorum-' + id }, 'Yorumunuz (2-1500 karakter)'));
-            var ta = el('textarea', { id: 'yorum-' + id, rows: '3', maxlength: '1500' });
+            alan.appendChild(el('label', { 'for': 'yorum-' + id }, 'Yorumunuz (2-1500 karakter, zorunlu)'));
+            var ta = el('textarea', { id: 'yorum-' + id, rows: '3', maxlength: '1500', required: 'required' });
+            temizleyici(ta);
             alan.appendChild(ta);
             form.appendChild(alan);
             var yb = el('button', { type: 'submit', 'class': 'ikincil' }, 'Yorumu gönder');
             form.appendChild(yb);
             if (!state.uid || !state.ad) {
-                ta.disabled = true; yb.disabled = true;
-                form.appendChild(el('span', { 'class': 'ipucu' }, 'Yorum yazmak için önce takma ad seçmelisiniz.'));
+                ta.disabled = true; yb.setAttribute('aria-disabled', 'true');
+                form.appendChild(el('p', { 'class': 'meta' }, 'Yorum yazmak için önce takma ad seçmelisiniz.'));
             }
-            form.addEventListener('submit', function (e) { e.preventDefault(); yorumGonder(id, ta, yb); });
-            bolum.appendChild(form);
-            art.appendChild(bolum);
+            form.addEventListener('submit', function (e) { e.preventDefault(); yorumGonder(id, baslik, ta, yb); });
+            detay.appendChild(form);
+            art.appendChild(detay);
             return art;
         }
 
         function yorumOgesi(y) {
-            var d = el('div', { 'class': 'yorum' });
-            d.appendChild(el('p', null, y.metin));
-            d.appendChild(el('p', { 'class': 'meta' }, 'Yazan: ' + y.ad + ' - ' + tarih(y.tarih)));
-            return d;
+            var li = el('div', { 'class': 'yorum' });
+            var meta = el('p', { 'class': 'meta' });
+            meta.appendChild(document.createTextNode('Yazan: ' + y.ad + ', '));
+            meta.appendChild(zaman(y.tarih));
+            li.appendChild(meta);
+            li.appendChild(el('p', null, y.metin));
+            return li;
         }
 
-        /* ---------- Oy ---------- */
-        async function oyVer(fikirId, deger, butonId) {
+        /* ---------- Oy (sayfa yeniden çizilmeden, yerinde güncellenir) ---------- */
+        async function oyVer(fikirId, deger) {
             if (!state.uid || !state.ad) { duyur('Oy vermek için önce bir takma ad seçmelisiniz.', true); $('takma-ad').focus(); return; }
             var anahtar = 'oy-' + fikirId;
             if (state.mesgul[anahtar]) return;
             state.mesgul[anahtar] = true;
-            var btn = document.getElementById(butonId);
-            if (btn) btn.disabled = true;
+            var kok = $('fikir-' + fikirId);
+            var butonlar = kok ? kok.querySelectorAll('.oylar button') : [];
+            Array.prototype.forEach.call(butonlar, function (b) { b.setAttribute('aria-disabled', 'true'); });
             var args = {}; args[C.rpc.fikir] = fikirId; args[C.rpc.kullanici] = state.uid; args[C.rpc.deger] = deger;
             var r = await db.rpc(T.rpc, args);
             if (r.error) {
                 duyur(hataMesaji(r.error, 'Oy verme'), true);
-                if (btn) btn.disabled = false;
-                state.mesgul[anahtar] = false;
-                return;
+            } else {
+                state.oylarim[fikirId] = deger;
+                ls(LS_OYLAR, JSON.stringify(state.oylarim));
+                var g = await db.from(T.puan).select('*').eq(C.puan.id, fikirId).limit(1);
+                if (!g.error && g.data && g.data[0]) {
+                    state.fikirler = state.fikirler.map(function (f) { return f[C.puan.id] === fikirId ? g.data[0] : f; });
+                }
+                var f = state.fikirler.filter(function (x) { return x[C.puan.id] === fikirId; })[0];
+                var mesaj = deger === 1 ? 'Beğeniniz kaydedildi.' : 'Beğenmeme oyunuz kaydedildi.';
+                if (f && kok) { var puan = oyGoster(kok, f); mesaj += ' Puan: ' + puan + '.'; }
+                duyur(mesaj);
             }
-            state.oylarim[fikirId] = deger;
-            ls(LS_OYLAR, JSON.stringify(state.oylarim));
-            var g = await db.from(T.puan).select('*').eq(C.puan.id, fikirId).limit(1);
-            if (!g.error && g.data && g.data[0]) {
-                state.fikirler = state.fikirler.map(function (f) { return f[C.puan.id] === fikirId ? g.data[0] : f; });
-            }
+            Array.prototype.forEach.call(butonlar, function (b) { b.setAttribute('aria-disabled', 'false'); });
             state.mesgul[anahtar] = false;
-            render(butonId);
-            duyur(deger === 1 ? 'Beğeniniz kaydedildi.' : 'Beğenmeme oyunuz kaydedildi.');
         }
 
-        /* ---------- Yorum ---------- */
-        async function yorumGonder(fikirId, ta, btn) {
+        /* ---------- Yorum (yerinde eklenir) ---------- */
+        async function yorumGonder(fikirId, baslik, ta, btn) {
             var anahtar = 'yorum-' + fikirId;
             if (state.mesgul[anahtar]) return;
             var metin = ta.value.trim();
-            if (metin.length < 2 || metin.length > 1500) { duyur('Yorum 2 ile 1500 karakter arasında olmalıdır.', true); ta.focus(); return; }
+            if (metin.length < 2 || metin.length > 1500) { alanHata(ta, 'Yorum 2 ile 1500 karakter arasında olmalıdır.'); return; }
             state.mesgul[anahtar] = true;
-            kilitle(btn, true, 'Gönderiliyor...');
+            kilitle(btn, true);
+            duyur('Yorumunuz gönderiliyor.');
             var kayit = {}; kayit[C.yorum.fikir] = fikirId; kayit[C.yorum.kullanici] = state.uid; kayit[C.yorum.metin] = metin;
             var r = await db.from(T.yorum).insert(kayit);
             if (r.error) {
                 duyur(hataMesaji(r.error, 'Yorum gönderme'), true);
-                kilitle(btn, false, 'Yorumu gönder');
-                state.mesgul[anahtar] = false;
-                return;
+            } else {
+                var liste = (state.yorumlar[fikirId] = state.yorumlar[fikirId] || []);
+                var y = { id: 'yeni-' + Date.now(), metin: metin, ad: state.ad, tarih: new Date().toISOString() };
+                liste.push(y);
+                var bos = $('bos-' + fikirId); if (bos) bos.remove();
+                $('yorumlar-' + fikirId).appendChild(yorumOgesi(y));
+                $('ozet-' + fikirId).textContent = 'Yorumlar (' + liste.length + ')';
+                ta.value = '';
+                ta.focus();
+                duyur('Yorumunuz eklendi. Bu fikirde şimdi ' + liste.length + ' yorum var.');
             }
-            (state.yorumlar[fikirId] = state.yorumlar[fikirId] || []).push({ id: 'yeni-' + Date.now(), metin: metin, ad: state.ad, tarih: new Date().toISOString() });
+            kilitle(btn, false);
             state.mesgul[anahtar] = false;
-            render('yorum-' + fikirId);
-            duyur('Yorumunuz eklendi.');
         }
 
         /* ---------- Başlangıç ---------- */
         $('siralama').addEventListener('change', function () {
             render();
-            var secili = this.options[this.selectedIndex].text;
-            duyur('Sıralama değişti: ' + secili + '.');
+            duyur('Sıralama: ' + this.options[this.selectedIndex].text + '. ' + state.fikirler.length + ' fikir listeleniyor.');
         });
 
         (async function basla() {
