@@ -1,10 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Programlar Sitesi</title>
+    <title>Muhammed Ali - Programlar</title>
+
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0 auto;
+            padding: 20px;
+            max-width: 1000px;
+            color: #222;
+            background: #fff;
+        }
+
+        header {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        a {
+            color: #145da0;
+        }
+
+        a:focus,
+        input:focus {
+            outline: 3px solid #e09b00;
+            outline-offset: 3px;
+        }
+
+        article {
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Hacker kültürü söz alanı */
+        .hacker-sozleri {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: #080d0b;
+            border: 1px solid #1b5737;
+            border-radius: 10px;
+            color: #00ff80;
+            font-family: Consolas, monospace;
+            text-align: center;
+        }
+
+        .hacker-sozleri .etiket {
+            color: #72a88a;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hacker-sozleri blockquote {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+
+        .hacker-sozleri .kaynak {
+            margin-top: 0.8rem;
+            color: #9cae9f;
+            font-size: 0.9rem;
+        }
+
+        /* Bülten */
         .bulten-bolumu {
             margin: 2rem 0;
             padding: 1.75rem;
@@ -12,30 +85,36 @@
             border-radius: 12px;
             background: #f6f8fb;
         }
+
         .bulten-bolumu h2 {
             margin-top: 0;
         }
+
         .bulten-form {
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
             margin-top: 1rem;
         }
+
         .bulten-form .alan-grubu {
             flex: 1 1 260px;
             display: flex;
             flex-direction: column;
         }
+
         .bulten-form label {
             margin-bottom: 0.4rem;
             font-weight: 600;
         }
+
         .bulten-form input[type="email"] {
             padding: 0.6rem 0.75rem;
             border: 1px solid #b9c0ca;
             border-radius: 8px;
             font-size: 1rem;
         }
+
         .bulten-form input[type="submit"] {
             align-self: flex-end;
             padding: 0.65rem 1.5rem;
@@ -47,24 +126,49 @@
             font-weight: 600;
             cursor: pointer;
         }
+
         .bulten-form input[type="submit"]:hover {
             background: #234e8a;
         }
+
         .bulten-not {
             margin-top: 0.75rem;
             font-size: 0.85rem;
             color: #5b6470;
         }
+
         .bulten-not a {
             color: #5b6470;
         }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .hacker-sozleri {
+                padding: 1rem;
+            }
+
+            .hacker-sozleri blockquote {
+                font-size: 1.05rem;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <header>
-        <h1>Programlar Sitesi</h1>
-        <p>Sizin için hazırladığımız ücretsiz yazılımlar ve NVDA eklentileri</p>
+        <h1>Muhammed Ali'nin Programları</h1>
+        <p>Sizin için hazırladığım ücretsiz yazılımlar ve NVDA eklentileri</p>
+
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
@@ -74,104 +178,301 @@
         </nav>
     </header>
 
+    <!-- Hacker kültürü sözleri -->
+    <section class="hacker-sozleri" aria-label="Hacker kültüründen alıntılar">
+        <p class="etiket">[ SYSTEM MESSAGE // RANDOM QUOTE ]</p>
+
+        <blockquote id="hacker-sozu" aria-live="polite">
+            Yükleniyor...
+        </blockquote>
+
+        <p class="kaynak" id="hacker-kaynagi"></p>
+    </section>
+
     <main>
+
         <h2>Hoş Geldiniz!</h2>
-        <p>Burada sizin için geliştirdiğimiz ücretsiz programları bulabilirsiniz. Her programın altında iki link var: dosyayı indirmek için "Programı İndir" ve kaynak kodunu incelemek isterseniz "Kaynak Kodu (GitHub)". Kodlar açık kaynak, dilerseniz dosyaları kendiniz de derleyebilirsiniz.</p>
+
+        <p>
+            Burada sizin için geliştirdiğim ücretsiz programları bulabilirsiniz.
+            Her programın altında iki bağlantı var: Dosyayı indirmek için
+            "Programı İndir", kaynak kodunu incelemek içinse
+            "Kaynak Kodu (GitHub)" bağlantısını kullanabilirsiniz.
+            Kodlar açık kaynak, dilerseniz dosyaları kendiniz de derleyebilirsiniz.
+        </p>
 
         <section aria-labelledby="programlar-baslik">
             <h2 id="programlar-baslik">Programlar</h2>
 
             <article>
                 <h3>Kara Borsa Oyunu, sürüm v6.2</h3>
-                <p><strong>Açıklama:</strong> Karanlık maddeler alıp satarak zenginleşmeye çalıştığınız bir ticaret simülasyonu oyunu. Piyasa fiyatları sürekli değişir, doğru zamanda alıp satarak kâr etmeniz gerekir.</p>
-                <p><strong>Geliştirici:</strong> Muhammed Ali </p>
+
+                <p>
+                    <strong>Açıklama:</strong>
+                    Karanlık maddeler alıp satarak zenginleşmeye çalıştığınız
+                    bir ticaret simülasyonu oyunu. Piyasa fiyatları sürekli
+                    değişir, doğru zamanda alıp satarak kâr etmeniz gerekir.
+                </p>
+
+                <p><strong>Geliştirici:</strong> Muhammed Ali</p>
+
                 <ul>
-                    <li><a href="https://github.com/MUHAMMED4342/kara_borsa_oyun/releases/latest/download/KaraborsaSimulasyonu.exe">Programı İndir (.exe)</a></li>
-                    <li><a href="https://github.com/MUHAMMED4342/kara_borsa_oyun" target="_blank" rel="noopener noreferrer">Kaynak Kodu (GitHub)</a></li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/kara_borsa_oyun/releases/latest/download/KaraborsaSimulasyonu.exe">
+                            Programı İndir (.exe)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/kara_borsa_oyun" target="_blank" rel="noopener noreferrer">
+                            Kaynak Kodu (GitHub)
+                        </a>
+                    </li>
                 </ul>
             </article>
 
             <article>
                 <h3>Youtube İndirici Pro, sürüm v2.0</h3>
-                <p><strong>Açıklama:</strong> YouTube ve diğer birçok video paylaşım sitesinden video indirmenizi sağlayan açık kaynaklı bir programdır. Reklam içermez, deneme süresi sınırlaması yoktur ve üyelik veya takipçi şartı aramaz.</p>
+
+                <p>
+                    <strong>Açıklama:</strong>
+                    YouTube ve diğer birçok video paylaşım sitesinden video
+                    indirmenizi sağlayan açık kaynaklı bir programdır.
+                    Reklam içermez, deneme süresi sınırlaması yoktur ve
+                    üyelik veya takipçi şartı aramaz.
+                </p>
+
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
+
                 <ul>
-                    <li><a href="https://github.com/MUHAMMED4342/youtube_indirici_pro/releases/latest/download/youtube_indirici_pro.setup.exe">Programı İndir (.exe)</a></li>
-                    <li><a href="https://github.com/MUHAMMED4342/youtube_indirici_pro" target="_blank" rel="noopener noreferrer">Kaynak Kodu (GitHub)</a></li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/youtube_indirici_pro/releases/latest/download/youtube_indirici_pro.setup.exe">
+                            Programı İndir (.exe)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/youtube_indirici_pro" target="_blank" rel="noopener noreferrer">
+                            Kaynak Kodu (GitHub)
+                        </a>
+                    </li>
                 </ul>
             </article>
 
             <article>
                 <h3>QuentinC's Gameroom Türkçe Çeviri Dosyası</h3>
-                <p><strong>Açıklama:</strong> QuentinC's Gameroom, yıllardır Türkiye'de de yaygın şekilde oynanan bir sosyal oyun platformudur; ancak geliştiricileri Türkçe dil desteği eklememekte ısrar ettiği için NVDA sözlük dosyaları kullanılmaktadır. Bu sözlük dosyaları sayesinde QuentinC's Gameroom'daki İngilizce kelimeler Türkçe olarak okutulabilir. Sözlük dosyasını doğru yere yapıştırmak karmaşık olduğundan, bu uygulama ile sözlük dosyası otomatik olarak etkinleştirilebilir.</p>
+
+                <p>
+                    <strong>Açıklama:</strong>
+                    QuentinC's Gameroom, yıllardır Türkiye'de de yaygın şekilde
+                    oynanan bir sosyal oyun platformudur; ancak geliştiricileri
+                    Türkçe dil desteği eklememektedir. Bu nedenle NVDA sözlük
+                    dosyaları kullanılmaktadır. Bu sözlük dosyaları sayesinde
+                    QuentinC's Gameroom'daki İngilizce kelimeler Türkçe olarak
+                    okutulabilir. Sözlük dosyasını doğru yere yapıştırmak
+                    karmaşık olduğundan, bu uygulama ile sözlük dosyası
+                    otomatik olarak etkinleştirilebilir.
+                </p>
+
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
-                <p><strong>Sözlük dosyasını yazan:</strong> Kahraman Ören Tepe (çeviri şu anda muhammed.ali tarafından sürdürülmektedir)</p>
+
+                <p>
+                    <strong>Sözlük dosyasını yazan:</strong>
+                    Kahraman Ören Tepe
+                    (çeviri şu anda muhammed.ali tarafından sürdürülmektedir)
+                </p>
+
                 <ul>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi/releases/download/v1.0/playroom_cevirici.exe">Programı İndir (.exe)</a></li>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi" target="_blank" rel="noopener noreferrer">Kaynak Kodu (GitHub)</a></li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi/releases/download/v1.0/playroom_cevirici.exe">
+                            Programı İndir (.exe)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi" target="_blank" rel="noopener noreferrer">
+                            Kaynak Kodu (GitHub)
+                        </a>
+                    </li>
                 </ul>
             </article>
         </section>
 
         <section aria-labelledby="eklentiler-baslik">
             <h2 id="eklentiler-baslik">NVDA Eklentileri</h2>
-            <p>NVDA, görme engelli kullanıcılar için geliştirilmiş ücretsiz bir ekran okuyucu programı. Aşağıdaki eklentilerle işlevlerini biraz daha genişletmeye çalıştık.</p>
+
+            <p>
+                NVDA, görme engelli kullanıcılar için geliştirilmiş ücretsiz
+                bir ekran okuyucu programı. Aşağıdaki eklentilerle işlevlerini
+                biraz daha genişletmeye çalıştım.
+            </p>
 
             <article>
                 <h3>Hızlı Metin Çevirici, NVDA eklentisi</h3>
-                <p><strong>Açıklama:</strong> Yazı yazdığınız herhangi bir alanda <kbd>NVDA</kbd> + <kbd>0</kbd> tuş kombinasyonuna bastığınızda, o alandaki metni İngilizceye çevirip Türkçe karşılığını aynı alana yazar.</p>
+
+                <p>
+                    <strong>Açıklama:</strong>
+                    Yazı yazdığınız herhangi bir alanda
+                    <kbd>NVDA</kbd> + <kbd>0</kbd> tuş kombinasyonuna
+                    bastığınızda, o alandaki metni İngilizceye çevirip
+                    Türkçe karşılığını aynı alana yazar.
+                </p>
+
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
+
                 <ul>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/hizli_ceviri.nvda-addon">Eklentiyi İndir (.nvda-addon)</a></li>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">Kaynak Kodu (GitHub)</a></li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/hizli_ceviri.nvda-addon">
+                            Eklentiyi İndir (.nvda-addon)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
+                            Kaynak Kodu (GitHub)
+                        </a>
+                    </li>
                 </ul>
             </article>
 
             <article>
                 <h3>Konuşma Geçmişi, NVDA eklentisi</h3>
-                <p><strong>Açıklama:</strong> NVDA'nın sesli olarak okuduğu son konuşmaları hafızada tutar. Bir kısayol tuşuyla önceki konuşmalara geri dönüp bunları tekrar dinleyebilir veya kopyalayabilirsiniz.</p>
+
+                <p>
+                    <strong>Açıklama:</strong>
+                    NVDA'nın sesli olarak okuduğu son konuşmaları hafızada
+                    tutar. Bir kısayol tuşuyla önceki konuşmalara geri dönüp
+                    bunları tekrar dinleyebilir veya kopyalayabilirsiniz.
+                </p>
+
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
+
                 <ul>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/konusma_gecmisi.nvda-addon">Eklentiyi İndir (.nvda-addon)</a></li>
-                    <li><a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">Kaynak Kodu (GitHub)</a></li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/konusma_gecmisi.nvda-addon">
+                            Eklentiyi İndir (.nvda-addon)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
+                            Kaynak Kodu (GitHub)
+                        </a>
+                    </li>
                 </ul>
             </article>
         </section>
 
+        <!-- E-posta bülteni -->
         <section class="bulten-bolumu" aria-labelledby="bulten-baslik">
+
             <h2 id="bulten-baslik">Yeni Programlardan Haberdar Olun</h2>
-            <p>E-posta adresinizi bırakın, yeni bir program veya eklenti çıktığında size ilk biz haber verelim.</p>
-            <form
-              action="https://buttondown.com/api/emails/embed-subscribe/bilgisayar.netlify.app"
-              method="post"
-              class="bulten-form embeddable-buttondown-form"
-            >
-              <div class="alan-grubu">
-                <label for="bd-email">E-posta adresiniz</label>
-                <input type="email" name="email" id="bd-email" placeholder="ornek@eposta.com" required />
-              </div>
-              <input type="submit" value="Abone Ol" />
-            </form>
-            <p class="bulten-not">
-              Bu bülteni ücretsiz olarak bize sunduğu için <a href="https://buttondown.com/refer/bilgisayar.netlify.app" target="_blank" rel="noopener noreferrer">Buttondown</a>'a teşekkür ederiz.
+
+            <p>
+                E-posta adresinizi bırakın, yeni bir program veya eklenti
+                çıktığında size haber verelim.
             </p>
+
+            <form
+                action="https://buttondown.com/api/emails/embed-subscribe/bilgisayar.netlify.app"
+                method="post"
+                class="bulten-form embeddable-buttondown-form"
+            >
+                <div class="alan-grubu">
+                    <label for="bd-email">E-posta adresiniz</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="bd-email"
+                        placeholder="ornek@eposta.com"
+                        required
+                    >
+                </div>
+
+                <input type="submit" value="Abone Ol">
+            </form>
+
+            <p class="bulten-not">
+                Bu bülteni ücretsiz olarak bize sunduğu için
+                <a href="https://buttondown.com/refer/bilgisayar.netlify.app" target="_blank" rel="noopener noreferrer">
+                    Buttondown
+                </a>'a teşekkür ederiz.
+            </p>
+
         </section>
+
     </main>
 
     <footer>
-        <p>Şimdiye kadar <span id="visitor-count" aria-live="polite">yükleniyor...</span> kişi bu siteyi ziyaret etti, aralarında siz de varsınız artık.</p>
-        <p>Bir sorunuz olursa ya da bir şey ters giderse <a href="iletisim.html">iletişim sayfamıza</a> uğrayabilirsiniz.</p>
+
+        <p>
+            Şimdiye kadar
+            <span id="visitor-count" aria-live="polite">yükleniyor...</span>
+            kişi bu siteyi ziyaret etti, aralarında siz de varsınız artık.
+        </p>
+
+        <p>
+            Bir sorunuz olursa ya da bir şey ters giderse
+            <a href="iletisim.html">iletişim sayfamıza</a>
+            uğrayabilirsiniz.
+        </p>
+
+        <p>
+            Önemli not: Ben hacker değilim, sağdece sözler güzel, fazla önemlii değil.
+        </p>
+
     </footer>
 
     <script>
-      fetch('https://countapi.mileshilliard.com/api/v1/hit/bilgisayar-xi-vercel-app-visits')
-        .then(response => response.json())
-        .then(data => {
-          document.getElementById('visitor-count').innerText = data.value;
-        })
-        .catch(() => {
-          document.getElementById('visitor-count').innerText = "sayı alınamadı";
-        });
+        // Rastgele hacker sözü seçimi
+        const hackerSozleri = [
+            {
+                soz: "Güvenliğinize 2011'den beri gülüyoruz!",
+                kaynak: "LulzSec"
+            },
+            {
+                soz: "Suçum meraklı olmak.",
+                kaynak: "The Mentor – Hacker Manifestosu, 1986"
+            },
+            {
+                soz: "Bilgi özgürdür!",
+                kaynak: "Anonymous"
+            },
+            {
+                soz: "Biz Anonymous'uz. Biz bir lejyonuz. Affetmeyiz. Unutmayız. Bizi bekleyin.",
+                kaynak: "Anonymous"
+            }
+        ];
+
+        function rastgeleSozGoster() {
+            const secilen = Math.floor(
+                Math.random() * hackerSozleri.length
+            );
+
+            const alinti = hackerSozleri[secilen];
+
+            document.getElementById("hacker-sozu").textContent =
+                alinti.soz;
+
+            document.getElementById("hacker-kaynagi").textContent =
+                "— " + alinti.kaynak;
+        }
+
+        rastgeleSozGoster();
+
+        // Ziyaretçi sayacı
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/bilgisayar-xi-vercel-app-visits')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Sayaç yanıt vermedi");
+                }
+
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('visitor-count').innerText =
+                    data.value;
+            })
+            .catch(() => {
+                document.getElementById('visitor-count').innerText =
+                    "sayı alınamadı";
+            });
     </script>
 
 </body>
