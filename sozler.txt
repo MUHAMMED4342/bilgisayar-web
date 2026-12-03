@@ -1,0 +1,74 @@
+Laf ucuzdur. Kodu göster.
+Linus Torvalds
+
+Testler hataların varlığını gösterir, yokluğunu değil.
+Edsger W. Dijkstra
+
+Basitlik, güvenilirliğin ön koşuludur.
+Edsger W. Dijkstra
+
+Programlama, karmaşıklığı düzenleme sanatıdır.
+Edsger W. Dijkstra
+
+Yeterince gelişmiş teknoloji, sihirden ayırt edilemez.
+Arthur C. Clarke
+
+İyi bir programcı, kendi kafatasının sınırlı kapasitesinin farkındadır.
+Edsger W. Dijkstra
+
+Bir bilgisayar, talimatları tam olarak söylediğiniz gibi uygular; istediğiniz gibi değil.
+Anonim
+
+Kod çalışıyorsa dokunma. Kod çalışmıyorsa neden dokunmadığını sorgula.
+Anonim
+
+Benim bilgisayarımda çalışıyordu.
+Yazılımcıların kadim savunması
+
+Bir hata düzeltilince yerine iki yeni hata gelmesi, yazılım dünyasının doğal dengesidir.
+Anonim
+
+Şifreyi unuttum. Neyse ki bilgisayarım da beni tanımıyor.
+Anonim
+
+Bir satır kod yazmak kolaydır. O satırın neden çalışmadığını anlamak başka meseledir.
+Anonim
+
+Kod yazmak yüzde 10, neden çalışmadığını anlamak yüzde 90'dır.
+Anonim
+
+Sistem güvenli. Sadece kimseye söyleme.
+Anonim
+
+En tehlikeli kod, ne yaptığını unuttuğun koddur.
+Anonim
+
+Bir şeyi otomatikleştirmek için önce onu elle yüzlerce kez yapmak gerekir.
+Anonim
+
+Kodun yarısı yorum satırıdır. Diğer yarısı da neden çalışmadığını anlamaya çalışmaktır.
+Anonim
+
+Bilgisayar hata yapmaz. Sadece talimatları fazla ciddiye alır.
+Anonim
+
+Bir bug, başka bir bug'ın çözümüdür.
+Anonim
+
+İyi bir yedekleme planın yoksa, kötü bir sürpriz planın vardır.
+Anonim
+
+Bir programcı için gece yarısı, yeni bir günün başlangıcıdır.
+Anonim
+
+Sisteme girmek kolay. Çıkarken neyi bozduğunu hatırlamak zor.
+Anonim
+
+Kodun ne yaptığını biliyorum. Neden yaptığını henüz bilmiyorum.
+Anonim
+
+İlk kural: Çalışan sisteme gereksiz yere dokunma.
+Anonim
+
+Erişim reddedildi. Belki de evrenin yöneticisi değilsindir.
+Sistem mesajı

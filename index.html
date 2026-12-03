@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -46,7 +46,6 @@
             border-bottom: 1px solid #ddd;
         }
 
-        /* Hacker kültürü söz alanı */
         .hacker-sozleri {
             margin: 1.5rem 0;
             padding: 1.5rem;
@@ -77,7 +76,18 @@
             font-size: 0.9rem;
         }
 
-        /* Bülten */
+        .acik-kaynak {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid #d7dbe0;
+            border-radius: 10px;
+            background: #f6f8fb;
+        }
+
+        .acik-kaynak h2 {
+            margin-top: 0;
+        }
+
         .bulten-bolumu {
             margin: 2rem 0;
             padding: 1.75rem;
@@ -178,12 +188,11 @@
         </nav>
     </header>
 
-    <!-- Hacker kültürü sözleri -->
     <section class="hacker-sozleri" aria-label="Hacker kültüründen alıntılar">
         <p class="etiket">[ SYSTEM MESSAGE // RANDOM QUOTE ]</p>
 
         <blockquote id="hacker-sozu" aria-live="polite">
-            Yükleniyor...
+            Sözler yükleniyor...
         </blockquote>
 
         <p class="kaynak" id="hacker-kaynagi"></p>
@@ -358,9 +367,27 @@
             </article>
         </section>
 
-        <!-- E-posta bülteni -->
-        <section class="bulten-bolumu" aria-labelledby="bulten-baslik">
+        <section class="acik-kaynak" aria-labelledby="acik-kaynak-baslik">
+            <h2 id="acik-kaynak-baslik">
+                Ayrıca; sitemin bile açık kaynak olduğunu biliyor musun?
+            </h2>
 
+            <p>Neden mi?</p>
+
+            <p>Bende bilmiyorum ama açık!</p>
+
+            <p>
+                <a
+                    href="https://github.com/MUHAMMED4342/bilgisayar-web"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Sitenin kaynak kodunu GitHub'da incele
+                </a>
+            </p>
+        </section>
+
+        <section class="bulten-bolumu" aria-labelledby="bulten-baslik">
             <h2 id="bulten-baslik">Yeni Programlardan Haberdar Olun</h2>
 
             <p>
@@ -394,18 +421,23 @@
                     Buttondown
                 </a>'a teşekkür ederiz.
             </p>
-
         </section>
 
     </main>
 
     <footer>
-
         <p>
             Şimdiye kadar
             <span id="visitor-count" aria-live="polite">yükleniyor...</span>
             kişi bu siteyi ziyaret etti, aralarında siz de varsınız artık.
         </p>
+
+        <p
+            id="milestone-message"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></p>
 
         <p>
             Bir sorunuz olursa ya da bir şey ters giderse
@@ -414,44 +446,82 @@
         </p>
 
         <p>
-            Önemli not: Ben hacker değilim, sağdece sözler güzel, fazla önemlii değil.
+            Önemli not: Ben hacker değilim, sağdece sözler güzel, fazla önemli değil.
         </p>
-
     </footer>
 
     <script>
-        // Rastgele hacker sözü seçimi
-        const hackerSozleri = [
-            {
-                soz: "Güvenliğinize 2011'den beri gülüyoruz!",
-                kaynak: "LulzSec"
-            },
-            {
-                soz: "Suçum meraklı olmak.",
-                kaynak: "The Mentor – Hacker Manifestosu, 1986"
-            },
-            {
-                soz: "Bilgi özgürdür!",
-                kaynak: "Anonymous"
-            },
-            {
-                soz: "Biz Anonymous'uz. Biz bir lejyonuz. Affetmeyiz. Unutmayız. Bizi bekleyin.",
-                kaynak: "Anonymous"
+        // Sözleri sozler.txt dosyasından yükle.
+        async function rastgeleSozGoster() {
+            const sozElementi = document.getElementById("hacker-sozu");
+            const kaynakElementi = document.getElementById("hacker-kaynagi");
+
+            try {
+                const yanit = await fetch("sozler.txt", {
+                    cache: "no-store"
+                });
+
+                if (!yanit.ok) {
+                    throw new Error("Söz dosyası yüklenemedi.");
+                }
+
+                const metin = await yanit.text();
+
+                // Her söz bloğunda ilk satır söz, ikinci satır kaynaktır.
+                const sozler = metin
+                    .trim()
+                    .split(/\r?\n\s*\r?\n/)
+                    .map(blok =>
+                        blok.split(/\r?\n/)
+                            .map(satir => satir.trim())
+                            .filter(Boolean)
+                    )
+                    .filter(satirlar => satirlar.length >= 2)
+                    .map(satirlar => ({
+                        soz: satirlar[0],
+                        kaynak: satirlar.slice(1).join(" ")
+                    }));
+
+                if (sozler.length === 0) {
+                    throw new Error("Söz dosyasında söz bulunamadı.");
+                }
+
+                let oncekiSoz = null;
+
+                try {
+                    oncekiSoz = sessionStorage.getItem("sonHackerSozu");
+                } catch (error) {}
+
+                let uygunSozler = sozler.map((soz, index) => ({
+                    ...soz,
+                    index
+                }));
+
+                if (uygunSozler.length > 1 && oncekiSoz !== null) {
+                    uygunSozler = uygunSozler.filter(
+                        soz => String(soz.index) !== oncekiSoz
+                    );
+                }
+
+                const secilen = uygunSozler[
+                    Math.floor(Math.random() * uygunSozler.length)
+                ];
+
+                sozElementi.textContent = secilen.soz;
+                kaynakElementi.textContent = "— " + secilen.kaynak;
+
+                try {
+                    sessionStorage.setItem(
+                        "sonHackerSozu",
+                        String(secilen.index)
+                    );
+                } catch (error) {}
+
+            } catch (error) {
+                sozElementi.textContent = "Sözler şu anda yüklenemedi.";
+                kaynakElementi.textContent = "sozler.txt dosyasını kontrol edin.";
+                console.error("Söz yükleme hatası:", error);
             }
-        ];
-
-        function rastgeleSozGoster() {
-            const secilen = Math.floor(
-                Math.random() * hackerSozleri.length
-            );
-
-            const alinti = hackerSozleri[secilen];
-
-            document.getElementById("hacker-sozu").textContent =
-                alinti.soz;
-
-            document.getElementById("hacker-kaynagi").textContent =
-                "— " + alinti.kaynak;
         }
 
         rastgeleSozGoster();
@@ -466,8 +536,23 @@
                 return response.json();
             })
             .then(data => {
+                const ziyaretSayisi = Number(data.value);
+
                 document.getElementById('visitor-count').innerText =
-                    data.value;
+                    ziyaretSayisi;
+
+                if (
+                    ziyaretSayisi >= 10 &&
+                    ziyaretSayisi <= 100 &&
+                    ziyaretSayisi % 10 === 0
+                ) {
+                    const mesajAlani = document.getElementById('milestone-message');
+
+                    mesajAlani.textContent =
+                        `Vay, ${ziyaretSayisi}. ziyaretçi oldun; tebrikler!`;
+
+                    mesajAlani.hidden = false;
+                }
             })
             .catch(() => {
                 document.getElementById('visitor-count').innerText =
@@ -477,3 +562,4 @@
 
 </body>
 </html>
+```
