@@ -176,6 +176,10 @@
             border-top: 1px solid #ddd;
         }
 
+        .istatistikler ul {
+            padding-left: 1.2rem;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 12px;
@@ -450,11 +454,14 @@
     </main>
 
     <footer>
-        <p>
-            Şimdiye kadar
-            <span id="visitor-count" aria-live="polite">yükleniyor...</span>
-            kişi bu siteyi ziyaret etti, aralarında siz de varsınız artık.
-        </p>
+        <section class="istatistikler" aria-labelledby="istatistik-baslik">
+            <h2 id="istatistik-baslik">Site İstatistikleri</h2>
+            <ul>
+                <li>Toplam ziyaretçi: <span id="sayac-toplam">yükleniyor...</span></li>
+                <li>Bugünkü ziyaretçi: <span id="sayac-bugun">yükleniyor...</span></li>
+                <li>Şu anda çevrimiçi: <span id="sayac-cevrimici">yükleniyor...</span></li>
+            </ul>
+        </section>
 
         <p
             id="milestone-message"
@@ -473,6 +480,8 @@
             Önemli not: Ben hacker değilim, sağdece sözler güzel, fazla önemli değil.
         </p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 
     <script>
         // Sözleri sozler.txt dosyasından yükle.
@@ -578,41 +587,86 @@
         }
 
         siteNotunuGoster();
+    </script>
 
-        // Ziyaretçi sayacı
-        fetch('https://countapi.mileshilliard.com/api/v1/hit/bilgisayar-xi-vercel-app-visits')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Sayaç yanıt vermedi");
-                }
+    <script>
+        // Ziyaretçi istatistikleri (Supabase)
+        var SUPABASE_URL = 'https://efyscthgstvozcqadjjd.supabase.co';
+        var SUPABASE_KEY = 'sb_publishable_qmnUCRDhPG7HNEN0ZS6Syg_4NpjR7wJ';
 
-                return response.json();
-            })
-            .then(data => {
-                const ziyaretSayisi = Number(data.value);
+        function oturumKimligi() {
+            var id = null;
+            try { id = sessionStorage.getItem("oturumId"); } catch (e) {}
+            if (!id) {
+                id = (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : String(Date.now()) + Math.random().toString(36).slice(2);
+                try { sessionStorage.setItem("oturumId", id); } catch (e) {}
+            }
+            return id;
+        }
 
-                document.getElementById('visitor-count').innerText =
-                    ziyaretSayisi;
+        function sayilariYaz(veri) {
+            document.getElementById("sayac-toplam").textContent = veri.toplam;
+            document.getElementById("sayac-bugun").textContent = veri.bugun;
+            document.getElementById("sayac-cevrimici").textContent = veri.cevrimici;
+        }
 
-                if (
-                    ziyaretSayisi >= 10 &&
-                    ziyaretSayisi <= 100 &&
-                    ziyaretSayisi % 10 === 0
-                ) {
-                    const mesajAlani = document.getElementById('milestone-message');
-
-                    mesajAlani.textContent =
-                        `Vay, ${ziyaretSayisi}. ziyaretçi oldun; tebrikler!`;
-
-                    mesajAlani.hidden = false;
-                }
-            })
-            .catch(() => {
-                document.getElementById('visitor-count').innerText =
-                    "sayı alınamadı";
+        function sayacHatasi() {
+            ["sayac-toplam", "sayac-bugun", "sayac-cevrimici"].forEach(function (id) {
+                document.getElementById(id).textContent = "alınamadı";
             });
+        }
+
+        async function sayaciBaslat() {
+            if (!window.supabase) {
+                sayacHatasi();
+                return;
+            }
+
+            var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+            async function guncelle(yeni) {
+                var sonuc = await db.rpc("ziyaret_kaydet", {
+                    p_oturum: oturumKimligi(),
+                    p_yeni: yeni
+                });
+                if (sonuc.error) throw sonuc.error;
+                return sonuc.data;
+            }
+
+            var ilkZiyaret = true;
+            try { ilkZiyaret = sessionStorage.getItem("ziyaretSayildi") !== "1"; } catch (e) {}
+
+            try {
+                var veri = await guncelle(ilkZiyaret);
+                sayilariYaz(veri);
+
+                if (ilkZiyaret) {
+                    try { sessionStorage.setItem("ziyaretSayildi", "1"); } catch (e) {}
+
+                    var n = Number(veri.toplam);
+                    if (n >= 10 && n <= 100 && n % 10 === 0) {
+                        var m = document.getElementById("milestone-message");
+                        m.textContent = "Vay, " + n + ". ziyaretçi oldun; tebrikler!";
+                        m.hidden = false;
+                    }
+                }
+            } catch (hata) {
+                console.error("Sayaç hatası:", hata);
+                sayacHatasi();
+                return;
+            }
+
+            // Çevrimiçi sayısı için dakikada bir sinyal (sayfa görünürken).
+            setInterval(async function () {
+                if (document.hidden) return;
+                try { sayilariYaz(await guncelle(false)); } catch (e) {}
+            }, 60000);
+        }
+
+        sayaciBaslat();
     </script>
 
 </body>
 </html>
-```
