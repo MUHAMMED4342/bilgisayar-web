@@ -75,6 +75,26 @@
             font-size: 0.9rem;
         }
 
+        .site-notu {
+            margin: 1.5rem 0;
+            padding: 1rem 1.25rem;
+            background: #f6f8fb;
+            border: 1px solid #d7dbe0;
+            border-radius: 10px;
+        }
+
+        .site-notu .etiket {
+            margin: 0 0 0.4rem;
+            color: #5b6470;
+            font-size: 0.85rem;
+            font-family: Consolas, monospace;
+        }
+
+        .site-notu p:last-child {
+            margin-bottom: 0;
+            white-space: pre-line;
+        }
+
         .acik-kaynak {
             margin: 2rem 0;
             padding: 1.5rem;
@@ -196,6 +216,11 @@
 
         <p class="kaynak" id="hacker-kaynagi"></p>
     </section>
+
+    <aside class="site-notu" aria-label="Site duyurusu">
+        <p class="etiket">[ SITE NOTE // DUYURU ]</p>
+        <p id="site-notu-mesaji" aria-live="polite">Duyuru yükleniyor...</p>
+    </aside>
 
     <main>
 
@@ -524,6 +549,35 @@
         }
 
         rastgeleSozGoster();
+
+        // Tek duyuruyu mesaj.txt dosyasından yükle.
+        async function siteNotunuGoster() {
+            const mesajAlani = document.getElementById("site-notu-mesaji");
+
+            try {
+                const yanit = await fetch("mesaj.txt", {
+                    cache: "no-store"
+                });
+
+                if (!yanit.ok) {
+                    throw new Error("Duyuru dosyası yüklenemedi.");
+                }
+
+                const mesaj = (await yanit.text()).trim();
+
+                if (!mesaj) {
+                    throw new Error("Duyuru dosyası boş.");
+                }
+
+                mesajAlani.textContent = mesaj;
+            } catch (error) {
+                mesajAlani.textContent =
+                    "Şu anda gösterilecek bir duyuru bulunmuyor.";
+                console.error("Site duyurusu yükleme hatası:", error);
+            }
+        }
+
+        siteNotunuGoster();
 
         // Ziyaretçi sayacı
         fetch('https://countapi.mileshilliard.com/api/v1/hit/bilgisayar-xi-vercel-app-visits')
