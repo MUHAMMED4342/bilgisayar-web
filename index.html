@@ -619,6 +619,20 @@
         }
 
         async function sayaciBaslat() {
+            // Botları ve otomatik tarayıcıları sayma.
+            var ua = navigator.userAgent || "";
+            var botMu =
+                navigator.webdriver === true ||
+                /bot|crawl|spider|slurp|headless|preview|lighthouse|vercel|screenshot|monitor|curl|wget|python|node-fetch/i.test(ua) ||
+                document.visibilityState === "prerender";
+
+            if (botMu) {
+                document.getElementById("sayac-toplam").textContent = "-";
+                document.getElementById("sayac-bugun").textContent = "-";
+                document.getElementById("sayac-cevrimici").textContent = "-";
+                return;
+            }
+
             if (!window.supabase) {
                 sayacHatasi();
                 return;
