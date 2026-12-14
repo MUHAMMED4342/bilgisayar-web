@@ -11,11 +11,8 @@
 <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
 <header class="site-header"><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0E7C66"/><path d="M8 22h4M15 14v16M22 9v26M29 14v16M36 22h-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><div class="brand-text"><p class="brand-title">Programlar Sitesi</p><p>Ücretsiz yazılımlar, NVDA eklentileri ve oyun forumu</p></div></div><nav class="site-nav" aria-label="Ana gezinme"><ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="oyun-forumu.html" aria-current="page">Oyun Forumu</a></li><li><a href="iletisim.html">İletişim</a></li></ul></nav></header>
 <main id="icerik" tabindex="-1">
-<div class="intro">
-<h1>Oyun Forumu</h1>
-<p>Üyelerin paylaştığı ücretsiz ve virüssüz oyunlar burada. Dosyalar bu sitede barındırılmaz; her oyun, paylaşan üyenin verdiği harici bağlantıdan indirilir. Oyun paylaşmak için kullanıcı adı ve şifreyle hesap açmak gerekir; gezmek ve indirmek için hesap gerekmez.</p>
-</div>
-<p id="hesap"></p>
+<div class="intro"><h1>Oyun Forumu</h1></div>
+<nav id="forum-menu" class="forum-menu" aria-label="Forum menüsü"></nav>
 <div id="duyuru" role="status" class="mesaj"></div>
 <div id="hata" role="alert" class="mesaj hata"></div>
 <div id="gorunum"></div>
@@ -83,19 +80,25 @@ async function oturum() {
   S.ad = s ? (s.user.user_metadata || {}).kullanici_adi : null;
 }
 function hesap() {
-  var k = $('hesap'); k.textContent = '';
+  var k = $('forum-menu'); k.textContent = '';
+  var hs = location.hash, ul = h('ul');
+  function ln(href, t, cur) { return h('li', 0, h('a', cur ? { href: href, 'aria-current': 'page' } : { href: href }, t)); }
+  ul.appendChild(ln('#/', 'Oyunlar', !/^#\/(yeni|giris|kayit|oyun)/.test(hs)));
+  ul.appendChild(ln('#/yeni', 'Oyun paylaş', hs === '#/yeni'));
   if (S.u) {
-    var b = h('button', { type: 'button', 'class': 'btn alt' }, 'Çıkış yap');
+    var b = h('button', { type: 'button', 'class': 'btn alt' }, 'Çıkış yap (' + S.ad + ')');
     b.onclick = async function () {
       await db.auth.signOut(); S.u = null; S.ad = null; hesap();
       location.hash = '#/'; duyur('Çıkış yaptınız.');
     };
-    k.appendChild(h('span', 0, 'Giriş yapan: ', h('strong', 0, S.ad), ' · ', h('a', { href: '#/yeni' }, 'Yeni oyun paylaş'), ' · '));
-    k.appendChild(b);
+    ul.appendChild(h('li', 0, b));
   } else {
-    k.appendChild(h('span', 0, 'Oyun paylaşmak, yorum yazmak ve beğenmek için ', h('a', { href: '#/giris' }, 'giriş yapın'), ' ya da ', h('a', { href: '#/kayit' }, 'hesap açın'), '.'));
+    ul.appendChild(ln('#/giris', 'Giriş yap', hs === '#/giris'));
+    ul.appendChild(ln('#/kayit', 'Hesap aç', hs === '#/kayit'));
   }
+  k.appendChild(ul);
 }
+function geri() { return h('p', 0, h('a', { href: '#/' }, 'Oyun listesine dön')); }
 
 /* ---------- Liste ---------- */
 async function liste(s, k, sira, q) {
@@ -111,7 +114,8 @@ async function liste(s, k, sira, q) {
     e.preventDefault();
     location.hash = '#/liste/1/' + encodeURIComponent(kt.value) + '/' + sr.value + '/' + encodeURIComponent(ara.value.trim());
   };
-  G.appendChild(f);
+  G.appendChild(h('p', 0, 'Üyelerin paylaştığı ücretsiz ve virüssüz oyunlar. Dosyalar harici bağlantılardan indirilir.'));
+  G.appendChild(h('details', (q || k || sira !== 'yeni') ? { open: '' } : 0, h('summary', 0, 'Ara, süz ve sırala'), f));
   var qq = db.from('forum_oyun_listesi').select('*', { count: 'exact' });
   if (k) qq = qq.eq('kategori', k);
   if (q) qq = qq.ilike('baslik', '%' + q.replace(/[%_,()*\\]/g, ' ') + '%');
@@ -139,7 +143,7 @@ async function liste(s, k, sira, q) {
 
 /* ---------- Oyun ayrıntısı ---------- */
 async function detay(id) {
-  var t = ac('Oyun yükleniyor');
+  var t = ac('Oyun yükleniyor'); G.appendChild(geri());
   var r = await db.from('forum_oyun_listesi').select('*').eq('id', id).maybeSingle();
   if (r.error || !r.data) {
     t.textContent = 'Oyun bulunamadı';
@@ -234,7 +238,7 @@ async function detay(id) {
 
 /* ---------- Yeni oyun ---------- */
 function yeni() {
-  var t = ac('Yeni oyun paylaş');
+  var t = ac('Yeni oyun paylaş'); G.appendChild(geri());
   if (!S.u) {
     G.appendChild(h('p', 0, 'Oyun paylaşmak için önce ', h('a', { href: '#/giris' }, 'giriş yapın'), ' ya da ', h('a', { href: '#/kayit' }, 'hesap açın'), '.'));
     return t;
@@ -264,15 +268,7 @@ function yeni() {
       ucretsiz_onay: true, temiz_onay: true
     }).select('id').single();
     MESGUL = false;
-    if (r.error) {
-      console.error('Oyun paylaşma hatası:', r.error);
-      var ayrinti = r.error.message || 'Bilinmeyen Supabase hatası';
-      if (r.error.details) ayrinti += ' | Ayrıntı: ' + r.error.details;
-      if (r.error.hint) ayrinti += ' | Öneri: ' + r.error.hint;
-      if (r.error.code) ayrinti += ' | Kod: ' + r.error.code;
-      duyur('Oyun paylaşılırken hata oluştu: ' + ayrinti, true);
-      return;
-    }
+    if (r.error) { duyur(hm(r.error), true); return; }
     location.hash = '#/oyun/' + r.data.id; duyur('Oyununuz yayınlandı.');
   };
   G.appendChild(f);
@@ -281,7 +277,7 @@ function yeni() {
 
 /* ---------- Giriş / kayıt ---------- */
 function giris(kayit) {
-  var t = ac(kayit ? 'Hesap oluştur' : 'Giriş yap');
+  var t = ac(kayit ? 'Hesap oluştur' : 'Giriş yap'); G.appendChild(geri());
   var ka = h('input', { type: 'text', required: '', minlength: '3', maxlength: '20', pattern: '[A-Za-z0-9_]{3,20}', autocomplete: 'username', title: '3-20 karakter: harf, rakam veya alt çizgi' });
   var sf = h('input', { type: 'password', required: '', minlength: '8', autocomplete: kayit ? 'new-password' : 'current-password' });
   var f = h('form', { 'class': 'contact-form' },
@@ -309,6 +305,7 @@ function giris(kayit) {
 /* ---------- Yönlendirici ---------- */
 async function route() {
   if (location.hash === '#icerik') { $('icerik').focus(); return; }
+  hesap();
   var p = location.hash.replace(/^#\/?/, '').split('/'), t;
   if (p[0] === 'oyun' && p[1]) t = await detay(p[1]);
   else if (p[0] === 'yeni') t = yeni();
