@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/oyun-fikirleri.html", "destination": "/oyun-forumu.html", "permanent": true }
+  ]
+}

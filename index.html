@@ -5,213 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Muhammed Ali - Programlar</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0 auto;
-            padding: 20px;
-            max-width: 1000px;
-            color: #222;
-            background: #fff;
-        }
-
-        header {
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 1rem;
-        }
-
-        nav ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            padding-left: 0;
-            list-style: none;
-        }
-
-        a {
-            color: #145da0;
-        }
-
-        a:focus,
-        input:focus {
-            outline: 3px solid #e09b00;
-            outline-offset: 3px;
-        }
-
-        article {
-            margin: 2rem 0;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .hacker-sozleri {
-            margin: 1.5rem 0;
-            padding: 1.5rem;
-            background: #080d0b;
-            border: 1px solid #1b5737;
-            border-radius: 10px;
-            color: #00ff80;
-            font-family: Consolas, monospace;
-            text-align: center;
-        }
-
-        .hacker-sozleri .etiket {
-            color: #72a88a;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .hacker-sozleri blockquote {
-            margin: 0;
-            font-size: 1.2rem;
-            font-weight: bold;
-            line-height: 1.7;
-        }
-
-        .hacker-sozleri .kaynak {
-            margin-top: 0.8rem;
-            color: #9cae9f;
-            font-size: 0.9rem;
-        }
-
-        .site-notu {
-            margin: 1.5rem 0;
-            padding: 1rem 1.25rem;
-            background: #f6f8fb;
-            border: 1px solid #d7dbe0;
-            border-radius: 10px;
-        }
-
-        .site-notu .etiket {
-            margin: 0 0 0.4rem;
-            color: #5b6470;
-            font-size: 0.85rem;
-            font-family: Consolas, monospace;
-        }
-
-        .site-notu p:last-child {
-            margin-bottom: 0;
-            white-space: pre-line;
-        }
-
-        .acik-kaynak {
-            margin: 2rem 0;
-            padding: 1.5rem;
-            border: 1px solid #d7dbe0;
-            border-radius: 10px;
-            background: #f6f8fb;
-        }
-
-        .acik-kaynak h2 {
-            margin-top: 0;
-        }
-
-        .bulten-bolumu {
-            margin: 2rem 0;
-            padding: 1.75rem;
-            border: 1px solid #d7dbe0;
-            border-radius: 12px;
-            background: #f6f8fb;
-        }
-
-        .bulten-bolumu h2 {
-            margin-top: 0;
-        }
-
-        .bulten-form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1rem;
-        }
-
-        .bulten-form .alan-grubu {
-            flex: 1 1 260px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .bulten-form label {
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-        }
-
-        .bulten-form input[type="email"] {
-            padding: 0.6rem 0.75rem;
-            border: 1px solid #b9c0ca;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-
-        .bulten-form input[type="submit"] {
-            align-self: flex-end;
-            padding: 0.65rem 1.5rem;
-            border: none;
-            border-radius: 8px;
-            background: #2b6cb0;
-            color: #fff;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .bulten-form input[type="submit"]:hover {
-            background: #234e8a;
-        }
-
-        .bulten-not {
-            margin-top: 0.75rem;
-            font-size: 0.85rem;
-            color: #5b6470;
-        }
-
-        .bulten-not a {
-            color: #5b6470;
-        }
-
-        footer {
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid #ddd;
-        }
-
-        .istatistikler ul {
-            padding-left: 1.2rem;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 12px;
-            }
-
-            .hacker-sozleri {
-                padding: 1rem;
-            }
-
-            .hacker-sozleri blockquote {
-                font-size: 1.05rem;
-            }
-        }
-    </style>
+    
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Muhammed Ali'nin Programları</h1>
-        <p>Sizin için hazırladığım ücretsiz yazılımlar ve NVDA eklentileri</p>
+    <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+<header class="site-header"><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0E7C66"/><path d="M8 22h4M15 14v16M22 9v26M29 14v16M36 22h-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><div class="brand-text"><p class="brand-title">Programlar Sitesi</p><p>Ücretsiz yazılımlar, NVDA eklentileri ve oyun forumu</p></div></div><nav class="site-nav" aria-label="Ana gezinme"><ul><li><a href="index.html" aria-current="page">Ana Sayfa</a></li><li><a href="oyun-forumu.html">Oyun Forumu</a></li><li><a href="iletisim.html">İletişim</a></li></ul></nav></header>
 
-        <nav aria-label="Ana gezinme">
-            <ul>
-                <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
-                <li><a href="iletisim.html">İletişim</a></li>
-                <li><a href="oyun-fikirleri.html">Oyun Fikirleri</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section class="hacker-sozleri" aria-label="Hacker kültüründen alıntılar">
+    <div class="wrap">
+<section class="hacker-sozleri" aria-label="Hacker kültüründen alıntılar">
         <p class="etiket">[ SYSTEM MESSAGE // RANDOM QUOTE ]</p>
 
         <blockquote id="hacker-sozu" aria-live="polite">
@@ -225,23 +29,21 @@
         <p class="etiket">[ SITE NOTE // DUYURU ]</p>
         <p id="site-notu-mesaji" aria-live="polite">Duyuru yükleniyor...</p>
     </aside>
+</div>
 
-    <main>
+    <main id="icerik" tabindex="-1">
 
-        <h2>Hoş Geldiniz!</h2>
-
-        <p>
-            Burada sizin için geliştirdiğim ücretsiz programları bulabilirsiniz.
+        <div class="intro"><h1>Hoş Geldiniz!</h1><p>Burada sizin için geliştirdiğim ücretsiz programları bulabilirsiniz.
             Her programın altında iki bağlantı var: Dosyayı indirmek için
             "Programı İndir", kaynak kodunu incelemek içinse
             "Kaynak Kodu (GitHub)" bağlantısını kullanabilirsiniz.
-            Kodlar açık kaynak, dilerseniz dosyaları kendiniz de derleyebilirsiniz.
-        </p>
+            Kodlar açık kaynak, dilerseniz dosyaları kendiniz de derleyebilirsiniz.</p></div>
 
-        <section aria-labelledby="programlar-baslik">
+        <section class="category" aria-labelledby="programlar-baslik">
             <h2 id="programlar-baslik">Programlar</h2>
 
-            <article>
+            <div class="card-grid">
+<article class="card">
                 <h3>Kara Borsa Oyunu, sürüm v6.2</h3>
 
                 <p>
@@ -253,21 +55,21 @@
 
                 <p><strong>Geliştirici:</strong> Muhammed Ali</p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/kara_borsa_oyun/releases/latest/download/KaraborsaSimulasyonu.exe">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/kara_borsa_oyun/releases/latest/download/KaraborsaSimulasyonu.exe">
                             Programı İndir (.exe)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/kara_borsa_oyun" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/kara_borsa_oyun" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
                 </ul>
             </article>
 
-            <article>
+            <article class="card">
                 <h3>Youtube İndirici Pro, sürüm v2.0</h3>
 
                 <p>
@@ -280,14 +82,14 @@
 
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/youtube_indirici_pro/releases/latest/download/youtube_indirici_pro.setup.exe">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/youtube_indirici_pro/releases/latest/download/youtube_indirici_pro.setup.exe">
                             Programı İndir (.exe)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/youtube_indirici_pro" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/youtube_indirici_pro" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
@@ -295,7 +97,7 @@
             </article>
 
 
-            <article>
+            <article class="card">
                 <h3>Python Manager</h3>
 
                 <p>
@@ -313,23 +115,25 @@
                     için tasarlanmamıştır.
                 </p>
 
+                <p><strong>Dil:</strong> Program yalnızca İngilizce arayüze sahiptir, Türkçe dil desteği yoktur.</p>
+
                 <p><strong>Geliştirici:</strong> Muhammed Ali</p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/PythonManager/releases/latest/download/PythonManager.zip">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/PythonManager/releases/latest/download/PythonManager.zip">
                             Programı İndir (.zip)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/PythonManager" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/PythonManager" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
                 </ul>
             </article>
 
-            <article>
+            <article class="card">
                 <h3>QuentinC's Gameroom Türkçe Çeviri Dosyası</h3>
 
                 <p>
@@ -352,22 +156,23 @@
                     (çeviri şu anda muhammed.ali tarafından sürdürülmektedir)
                 </p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi/releases/download/v1.0/playroom_cevirici.exe">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi/releases/download/v1.0/playroom_cevirici.exe">
                             Programı İndir (.exe)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/NVDAplayroom-cevirisi" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
                 </ul>
             </article>
-        </section>
+        </div>
+</section>
 
-        <section aria-labelledby="eklentiler-baslik">
+        <section class="category" aria-labelledby="eklentiler-baslik">
             <h2 id="eklentiler-baslik">NVDA Eklentileri</h2>
 
             <p>
@@ -376,7 +181,8 @@
                 biraz daha genişletmeye çalıştım.
             </p>
 
-            <article>
+            <div class="card-grid">
+<article class="card">
                 <h3>Hızlı Metin Çevirici, NVDA eklentisi</h3>
 
                 <p>
@@ -389,21 +195,21 @@
 
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/hizli_ceviri.nvda-addon">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/hizli_ceviri.nvda-addon">
                             Eklentiyi İndir (.nvda-addon)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
                 </ul>
             </article>
 
-            <article>
+            <article class="card">
                 <h3>Konuşma Geçmişi, NVDA eklentisi</h3>
 
                 <p>
@@ -415,20 +221,21 @@
 
                 <p><strong>Geliştirici:</strong> muhammed.ali</p>
 
-                <ul>
+                <ul class="link-group">
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/konusma_gecmisi.nvda-addon">
+                        <a class="download-link" href="https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/konusma_gecmisi.nvda-addon">
                             Eklentiyi İndir (.nvda-addon)
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
+                        <a class="secondary-link" href="https://github.com/MUHAMMED4342/NVDA_eklentileri" target="_blank" rel="noopener noreferrer">
                             Kaynak Kodu (GitHub)
                         </a>
                     </li>
                 </ul>
             </article>
-        </section>
+        </div>
+</section>
 
         <section class="acik-kaynak" aria-labelledby="acik-kaynak-baslik">
             <h2 id="acik-kaynak-baslik">
@@ -475,7 +282,7 @@
                     >
                 </div>
 
-                <input type="submit" value="Abone Ol">
+                <input type="submit" value="Abone Ol" class="btn">
             </form>
 
             <p class="bulten-not">
@@ -488,7 +295,7 @@
 
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <section class="istatistikler" aria-labelledby="istatistik-baslik">
             <h2 id="istatistik-baslik">Site İstatistikleri</h2>
             <ul>

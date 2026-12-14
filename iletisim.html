@@ -4,25 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>İletişim - Programlar Sitesi</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Programlar Sitesi</h1>
-        <p>Ücretsiz yazılımlar ve NVDA eklentileri</p>
-        <nav aria-label="Ana gezinme">
-            <ul>
-                <li><a href="index.html">Ana Sayfa</a></li>
-                <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
-            </ul>
-        </nav>
-    </header>
+    <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+<header class="site-header"><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0E7C66"/><path d="M8 22h4M15 14v16M22 9v26M29 14v16M36 22h-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><div class="brand-text"><p class="brand-title">Programlar Sitesi</p><p>Ücretsiz yazılımlar, NVDA eklentileri ve oyun forumu</p></div></div><nav class="site-nav" aria-label="Ana gezinme"><ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="oyun-forumu.html">Oyun Forumu</a></li><li><a href="iletisim.html" aria-current="page">İletişim</a></li></ul></nav></header>
 
-    <main>
-        <h2>İletişim</h2>
-        <p>Bir sorunuz mu var ya da programlarımızla ilgili bir sorunla mı karşılaştınız? Aşağıdaki formu doldurarak bize ulaşabilirsiniz, en kısa sürede size dönüş yapmaya çalışırız.</p>
+    <main id="icerik" tabindex="-1">
+        <div class="intro"><h1>İletişim</h1><p>Bir sorunuz mu var ya da programlarımızla ilgili bir sorunla mı karşılaştınız? Aşağıdaki formu doldurarak bize ulaşabilirsiniz, en kısa sürede size dönüş yapmaya çalışırız.</p></div>
 
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
             <!-- web3forms.com üzerinden aldığınız access key ile değiştirin -->
             <input type="hidden" name="access_key" value="56a9509f-7b30-46e7-a000-86dd6bc0daed">
             <input type="hidden" name="redirect" value="https://bilgisayar-xi.vercel.app/tesekkur.html">
@@ -31,15 +23,13 @@
             <!-- Spam koruması: görme engelli kullanıcıları etkilemeyen gizli bir kontrol alanı -->
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-            <p>
-                <label for="isim">Adınız:</label><br>
+            <div class="form-row"><label for="isim">Adınız:</label>
                 <input type="text" id="isim" name="name" required autocomplete="name">
-            </p>
+            </div>
 
-            <p>
-                <label for="email">E-posta:</label><br>
+            <div class="form-row"><label for="email">E-posta:</label>
                 <input type="email" id="email" name="email" required autocomplete="email">
-            </p>
+            </div>
 
             <details>
                 <summary>Neden e-postanızı istiyoruz?</summary>
@@ -47,18 +37,17 @@
                 <p><strong>E-posta adresiniz hiçbir şekilde üçüncü taraflarla paylaşılmaz</strong> ve yalnızca bu iletişim formu kapsamında, size dönüş yapmak amacıyla kullanılır.</p>
             </details>
 
-            <p>
-                <label for="mesaj">Mesajınız:</label><br>
+            <div class="form-row"><label for="mesaj">Mesajınız:</label>
                 <textarea id="mesaj" name="message" rows="4" required></textarea>
-            </p>
+            </div>
 
             <p>
-                <button type="submit">Gönder</button>
+                <button type="submit" class="btn">Gönder</button>
             </p>
         </form>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p><a href="index.html">Ana sayfaya</a> dönmek için tıklayabilirsiniz.</p>
     </footer>
 

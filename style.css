@@ -395,3 +395,73 @@ footer.site-footer a{ color: var(--accent); }
   main{ padding: 1.8rem 1.1rem 3rem; }
   .site-header{ padding: 1.6rem 1.1rem 1.2rem; }
 }
+
+
+/* ===========================================================
+   Ek stiller: ana sayfa düzeni ve Oyun Forumu
+   =========================================================== */
+.wrap{ max-width: 960px; margin: 0 auto; padding: 1.6rem 1.5rem 0; }
+.wrap > *:first-child{ margin-top: 0; }
+.link-group{ list-style: none; padding: 0; }
+
+.hacker-sozleri,.site-notu,.acik-kaynak,.bulten-bolumu,.forum-cta{
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  margin: 1.6rem 0;
+}
+.hacker-sozleri{ background: #0A1210; border-color: #1B5737; color: #3DF59B; font-family: 'IBM Plex Mono', Consolas, monospace; text-align: center; }
+.hacker-sozleri .etiket{ color: #8FBFA4; font-size: .8rem; margin: 0 0 .7rem; }
+.hacker-sozleri blockquote{ margin: 0; font-size: 1.15rem; font-weight: 600; }
+.hacker-sozleri .kaynak{ color: #B5C7BC; margin: .7rem 0 0; font-size: .92rem; }
+.site-notu .etiket{ font-family: 'IBM Plex Mono', monospace; color: var(--ink-soft); font-size: .8rem; margin: 0 0 .5rem; }
+.site-notu p:last-child{ margin: 0; white-space: pre-line; }
+.forum-cta{ border-left: 6px solid var(--accent-bg); }
+.forum-cta h2,.acik-kaynak h2,.bulten-bolumu h2{ font-family: 'Big Shoulders Display', sans-serif; margin-top: 0; }
+
+.btn{
+  display: inline-block; font: inherit; font-weight: 700; min-height: 44px;
+  background: var(--accent-bg); color: #fff; text-decoration: none;
+  border: 2px solid var(--accent-bg); padding: .55em 1.2em; border-radius: 8px; cursor: pointer;
+}
+.btn:hover{ background: var(--accent-bg-hover); border-color: var(--accent-bg-hover); }
+.btn.alt{ background: #fff; color: var(--accent); border-color: var(--accent); }
+.btn.alt:hover{ background: var(--bg); }
+
+.bulten-form{ display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; }
+.bulten-form .alan-grubu{ flex: 1 1 260px; }
+.bulten-form label{ display: block; font-weight: 600; margin-bottom: .4rem; }
+.bulten-form input[type="email"]{ width: 100%; font: inherit; padding: .65em .8em; border: 1.5px solid var(--card-border); border-radius: 8px; background: #fff; }
+.bulten-not{ font-size: .9rem; color: var(--ink-soft); }
+.istatistikler ul{ list-style: none; padding: 0; }
+
+/* ---------- Forum ---------- */
+#hesap{ margin: 0 0 1rem; }
+.mesaj{ border-radius: 8px; font-weight: 600; margin: .6rem 0; }
+.mesaj:not(:empty){ border: 2px solid var(--accent); color: var(--accent); background: #fff; padding: .7rem 1rem; }
+.mesaj.hata:not(:empty){ border-color: #8A1C1C; color: #8A1C1C; }
+#gorunum h2{ font-family: 'Big Shoulders Display', sans-serif; font-size: 1.7rem; margin: 1rem 0 .6rem; }
+#gorunum h3{ margin-top: 1.6rem; }
+.card h3 a{ color: var(--accent); }
+.meta{ color: var(--ink-soft); font-size: .92rem; margin: .2rem 0; }
+.aciklama{ white-space: pre-wrap; overflow-wrap: anywhere; }
+.uyari{ border: 2px solid var(--amber); background: var(--amber-bg); color: #3B2800; border-radius: 8px; padding: .9rem 1.1rem; margin: 1rem 0; }
+.yorum{ border-top: 1px solid var(--card-border); padding: .5rem 0; }
+.form-row select{ font: inherit; padding: .6em .8em; border: 1.5px solid var(--card-border); border-radius: 8px; background: #fff; color: var(--ink); min-height: 44px; max-width: 100%; }
+.check{ display: flex; gap: .7rem; align-items: flex-start; margin-bottom: 1rem; }
+.check input{ width: 1.3rem; height: 1.3rem; margin-top: .3rem; flex: none; }
+.check label{ display: block; font-weight: 500; }
+details{ margin: 1rem 0; }
+summary{ cursor: pointer; font-weight: 600; min-height: 44px; padding: .4rem 0; }
+
+.form-row input[type="search"]{ width: 100%; font: inherit; padding: .65em .8em; border: 1.5px solid var(--card-border); border-radius: 8px; background: #fff; color: var(--ink); }
+#hesap{ background: var(--bg-alt); border: 1px solid var(--card-border); border-radius: var(--radius); padding: .8rem 1.1rem; }
+.arac{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; align-items: end; margin: 1rem 0 1.2rem; }
+.arac .form-row{ margin: 0; }
+.oyun-listesi{ list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .9rem; }
+.oyun-listesi li{ background: var(--bg-alt); border: 1px solid var(--card-border); border-left: 6px solid var(--accent-bg); border-radius: var(--radius); padding: .9rem 1.3rem 1rem; }
+.oyun-listesi h3{ margin: 0 0 .2rem; font-family: 'Big Shoulders Display', sans-serif; font-size: 1.3rem; }
+.oyun-listesi h3 a{ color: var(--accent); }
+.oyun-listesi p{ margin: .2rem 0; }
+.sayfalar{ display: flex; flex-wrap: wrap; gap: .6rem; }
