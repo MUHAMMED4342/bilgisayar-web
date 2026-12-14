@@ -264,7 +264,15 @@ function yeni() {
       ucretsiz_onay: true, temiz_onay: true
     }).select('id').single();
     MESGUL = false;
-    if (r.error) { duyur(hm(r.error), true); return; }
+    if (r.error) {
+      console.error('Oyun paylaşma hatası:', r.error);
+      var ayrinti = r.error.message || 'Bilinmeyen Supabase hatası';
+      if (r.error.details) ayrinti += ' | Ayrıntı: ' + r.error.details;
+      if (r.error.hint) ayrinti += ' | Öneri: ' + r.error.hint;
+      if (r.error.code) ayrinti += ' | Kod: ' + r.error.code;
+      duyur('Oyun paylaşılırken hata oluştu: ' + ayrinti, true);
+      return;
+    }
     location.hash = '#/oyun/' + r.data.id; duyur('Oyununuz yayınlandı.');
   };
   G.appendChild(f);
