@@ -1,7 +1,7 @@
 -- Oyun Forumu kurulumu
--- Supabase panelinde SQL Editor'ü açıp bu dosyanın tamamını bir kez çalıştırın.
--- Ayrıca: Authentication > Providers > Email bölümünde "Confirm email" seçeneğini KAPATIN
--- (kullanıcılar e-posta vermediği için doğrulama yapılamaz).
+-- Supabase SQL Editor'de yeni/veritabanı kurulumu için bu dosyanın tamamını bir kez çalıştırın.
+-- Ayrıca Authentication > Providers > Email bölümünde "Confirm email" seçeneğini KAPATIN.
+-- Kullanıcılar e-posta vermediği için doğrulama yapılamaz.
 
 create table public.forum_profiller (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -25,10 +25,35 @@ create table public.forum_oyunlar (
   id uuid primary key default gen_random_uuid(),
   yazar_id uuid not null default auth.uid() references public.forum_profiller(id) on delete cascade,
   baslik text not null check (char_length(baslik) between 3 and 100),
-  kategori text not null check (kategori in ('Aksiyon','Macera','Bulmaca','Strateji','Yarış','Simülasyon','Kelime ve bilgi','Diğer')),
+  kategori text not null check (kategori in (
+    'Aksiyon',
+    'Macera',
+    'Korku ve Gerilim',
+    'Bulmaca',
+    'Strateji',
+    'Rol Yapma (RPG)',
+    'Yarış',
+    'Simülasyon',
+    'Spor',
+    'Dövüş',
+    'Nişancı (FPS ve TPS)',
+    'Hayatta Kalma',
+    'Açık Dünya',
+    'Platform',
+    'Kelime ve Bilgi',
+    'Masa ve Kart Oyunları',
+    'Zeka ve Mantık',
+    'Eğitici Oyunlar',
+    'Çevrim İçi ve Çok Oyunculu',
+    'Tek Oyunculu',
+    'Sesli Oyunlar',
+    'Bağımsız Oyunlar (Indie)',
+    'Retro ve Klasik Oyunlar',
+    'Diğer'
+  )),
   aciklama text not null check (char_length(aciklama) between 20 and 3000),
-  indirme_linki text not null check (indirme_linki ~ '^https://[^\s]+$' and char_length(indirme_linki) between 12 and 500),
-  virustotal_linki text check (virustotal_linki is null or (virustotal_linki ~ '^https://www\.virustotal\.com/[^\s]+$' and char_length(virustotal_linki) <= 450)),
+  indirme_linki text not null check (indirme_linki ~ '^https://[^\\s]+$' and char_length(indirme_linki) between 12 and 500),
+  virustotal_linki text check (virustotal_linki is null or (virustotal_linki ~ '^https://www\\.virustotal\\.com/[^\\s]+$' and char_length(virustotal_linki) <= 450)),
   ucretsiz_onay boolean not null check (ucretsiz_onay),
   temiz_onay boolean not null check (temiz_onay),
   gizli boolean not null default false,
@@ -81,22 +106,22 @@ where not o.gizli;
 grant select on public.forum_oyun_listesi to anon, authenticated;
 
 -- Satır düzeyi güvenlik
-alter table public.forum_profiller  enable row level security;
-alter table public.forum_oyunlar    enable row level security;
-alter table public.forum_yorumlar   enable row level security;
-alter table public.forum_begeniler  enable row level security;
+alter table public.forum_profiller enable row level security;
+alter table public.forum_oyunlar enable row level security;
+alter table public.forum_yorumlar enable row level security;
+alter table public.forum_begeniler enable row level security;
 alter table public.forum_bildirimler enable row level security;
 
-create policy profil_oku   on public.forum_profiller for select using (true);
-create policy oyun_kendi   on public.forum_oyunlar   for select to authenticated using (yazar_id = auth.uid());
-create policy oyun_ekle    on public.forum_oyunlar   for insert to authenticated with check (yazar_id = auth.uid() and not gizli);
-create policy oyun_sil     on public.forum_oyunlar   for delete to authenticated using (yazar_id = auth.uid());
-create policy yorum_oku    on public.forum_yorumlar  for select using (true);
-create policy yorum_ekle   on public.forum_yorumlar  for insert to authenticated with check (yazar_id = auth.uid());
-create policy yorum_sil    on public.forum_yorumlar  for delete to authenticated using (yazar_id = auth.uid());
-create policy begeni_oku   on public.forum_begeniler for select to authenticated using (kullanici_id = auth.uid());
-create policy begeni_ekle  on public.forum_begeniler for insert to authenticated with check (kullanici_id = auth.uid());
-create policy begeni_sil   on public.forum_begeniler for delete to authenticated using (kullanici_id = auth.uid());
+create policy profil_oku on public.forum_profiller for select using (true);
+create policy oyun_kendi on public.forum_oyunlar for select to authenticated using (yazar_id = auth.uid());
+create policy oyun_ekle on public.forum_oyunlar for insert to authenticated with check (yazar_id = auth.uid() and not gizli);
+create policy oyun_sil on public.forum_oyunlar for delete to authenticated using (yazar_id = auth.uid());
+create policy yorum_oku on public.forum_yorumlar for select using (true);
+create policy yorum_ekle on public.forum_yorumlar for insert to authenticated with check (yazar_id = auth.uid());
+create policy yorum_sil on public.forum_yorumlar for delete to authenticated using (yazar_id = auth.uid());
+create policy begeni_oku on public.forum_begeniler for select to authenticated using (kullanici_id = auth.uid());
+create policy begeni_ekle on public.forum_begeniler for insert to authenticated with check (kullanici_id = auth.uid());
+create policy begeni_sil on public.forum_begeniler for delete to authenticated using (kullanici_id = auth.uid());
 create policy bildirim_ekle on public.forum_bildirimler for insert to authenticated with check (kullanici_id = auth.uid());
 
 -- İsteğe bağlı: eski "Oyun Fikirleri" tablolarını silmek için aşağıdaki satırların başındaki -- işaretlerini kaldırın.

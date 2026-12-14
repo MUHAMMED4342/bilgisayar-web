@@ -28,7 +28,32 @@ var db = supabase.createClient(U, K);
 var $ = function (i) { return document.getElementById(i); };
 var G = $('gorunum');
 var S = { u: null, ad: null }, MESGUL = false, N = 10;
-var KAT = ['Aksiyon', 'Macera', 'Bulmaca', 'Strateji', 'Yarış', 'Simülasyon', 'Kelime ve bilgi', 'Diğer'];
+var KAT = [
+  'Aksiyon',
+  'Macera',
+  'Korku ve Gerilim',
+  'Bulmaca',
+  'Strateji',
+  'Rol Yapma (RPG)',
+  'Yarış',
+  'Simülasyon',
+  'Spor',
+  'Dövüş',
+  'Nişancı (FPS ve TPS)',
+  'Hayatta Kalma',
+  'Açık Dünya',
+  'Platform',
+  'Kelime ve Bilgi',
+  'Masa ve Kart Oyunları',
+  'Zeka ve Mantık',
+  'Eğitici Oyunlar',
+  'Çevrim İçi ve Çok Oyunculu',
+  'Tek Oyunculu',
+  'Sesli Oyunlar',
+  'Bağımsız Oyunlar (Indie)',
+  'Retro ve Klasik Oyunlar',
+  'Diğer'
+];
 
 function h(t, a) {
   var e = document.createElement(t);
