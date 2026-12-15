@@ -11,13 +11,13 @@
 <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
 <header class="site-header"><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0E7C66"/><path d="M8 22h4M15 14v16M22 9v26M29 14v16M36 22h-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><div class="brand-text"><p class="brand-title">Programlar Sitesi</p><p>Ücretsiz yazılımlar, NVDA eklentileri ve oyun forumu</p></div></div><nav class="site-nav" aria-label="Ana gezinme"><ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="oyun-forumu.html" aria-current="page">Oyun Forumu</a></li><li><a href="iletisim.html">İletişim</a></li></ul></nav></header>
 <main id="icerik" tabindex="-1">
-<div class="intro"><h1>Oyun Forumu</h1></div>
+<div class="intro"><h1>Oyun Forumu</h1><p>Ücretsiz oyunları birlikte keşfettiğimiz, ekran okuyucu dostu küçük bir topluluk. Beğendiğiniz bir oyunu paylaşın, başkalarının paylaştıklarına teşekkür edin.</p></div>
 <nav id="forum-menu" class="forum-menu" aria-label="Forum menüsü"></nav>
 <div id="duyuru" role="status" class="mesaj"></div>
 <div id="hata" role="alert" class="mesaj hata"></div>
 <div id="gorunum"></div>
 </main>
-<footer class="site-footer"><p><a href="index.html">Ana sayfa</a> · <a href="iletisim.html">İletişim</a> · Zararlı bir paylaşım görürseniz oyun sayfasındaki “Bu oyunu bildir” bölümünü kullanın.</p></footer>
+<footer class="site-footer"><p><a href="index.html">Ana sayfa</a> · <a href="iletisim.html">İletişim</a> · <a href="gizlilik.html">Gizlilik</a> · Sorunlu bir paylaşım görürseniz oyun sayfasından nazikçe bildirebilirsiniz.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function () {
@@ -139,7 +139,13 @@ async function liste(s, k, sira, q) {
     e.preventDefault();
     location.hash = '#/liste/1/' + encodeURIComponent(kt.value) + '/' + sr.value + '/' + encodeURIComponent(ara.value.trim());
   };
-  G.appendChild(h('p', 0, 'Üyelerin paylaştığı ücretsiz ve virüssüz oyunlar. Dosyalar harici bağlantılardan indirilir.'));
+  G.appendChild(h('p', 0, 'Topluluk üyelerinin paylaştığı ücretsiz oyunlar. Beğendiklerinize beğeni ve yorum bırakmayı unutmayın!'));
+  G.appendChild(h('details', { 'class': 'rehber' }, h('summary', 0, 'Topluluk rehberi'), h('ul', 0,
+    h('li', 0, 'Ücretsiz ve temiz oyunlar paylaşalım.'),
+    h('li', 0, 'Açıklamada oyunun ekran okuyucuyla nasıl çalıştığını yazalım; çok işe yarıyor.'),
+    h('li', 0, 'Emek verilmiş bir oyuna beğeni ya da teşekkür yorumu bırakalım.'),
+    h('li', 0, 'Sorunlu bir paylaşım görürsek nazikçe bildirelim.'),
+    h('li', 0, 'Yeni oyunları kaçırmamak için ana sayfadan ', h('a', { href: 'index.html#bulten' }, 'bültene abone olabilirsiniz'), '; forumdaki yeni paylaşımlar bültenle duyurulur.'))));
   G.appendChild(h('details', (q || k || sira !== 'yeni') ? { open: '' } : 0, h('summary', 0, 'Ara, süz ve sırala'), f));
   var qq = db.from('forum_oyun_listesi').select('*', { count: 'exact' });
   if (k) qq = qq.eq('kategori', k);
@@ -148,14 +154,16 @@ async function liste(s, k, sira, q) {
   if (sira !== 'yeni') qq = qq.order('olusturma', { ascending: false });
   var r = await qq.range((s - 1) * N, s * N - 1);
   if (r.error) { G.appendChild(h('p', { 'class': 'mesaj hata' }, hm(r.error))); return t; }
-  if (!r.data.length) { G.appendChild(h('p', 0, q || k ? 'Bu ölçütlere uyan oyun bulunamadı.' : 'Henüz oyun yok. İlk oyunu siz paylaşın!')); return t; }
+  if (!r.data.length) { G.appendChild(h('p', 0, q || k ? 'Bu ölçütlere uyan oyun bulunamadı.' : 'Henüz oyun yok. İlk paylaşan siz olun, topluluk sizi bekliyor!')); return t; }
   G.appendChild(h('p', { 'class': 'meta' }, r.count + ' oyun bulundu. Sayfa ' + s + ' / ' + Math.ceil(r.count / N) + '.'));
   var ul = h('ul', { 'class': 'oyun-listesi' });
   r.data.forEach(function (o) {
     ul.appendChild(h('li', 0,
+      h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, (o.kullanici_adi || '?').charAt(0).toUpperCase()),
+      h('div', { 'class': 'oyun-icerik' },
       h('h3', 0, h('a', { href: '#/oyun/' + o.id }, o.baslik)),
       h('p', { 'class': 'meta' }, o.kategori + ' · Paylaşan: ' + o.kullanici_adi + ' · ' + tarih(o.olusturma) + ' · ' + o.begeni + ' beğeni · ' + o.yorum_sayisi + ' yorum'),
-      h('p', 0, kisalt(o.aciklama, 160))));
+      h('p', 0, kisalt(o.aciklama, 160)))));
   });
   G.appendChild(ul);
   var son = Math.ceil(r.count / N), nav = h('nav', { 'aria-label': 'Sayfalar', 'class': 'link-group sayfalar' });
@@ -179,8 +187,7 @@ async function detay(id) {
   t.textContent = o.baslik; document.title = o.baslik + ' - Oyun Forumu';
   G.appendChild(h('p', { 'class': 'meta' }, o.kategori + ' · Paylaşan: ' + o.kullanici_adi + ' · ' + tarih(o.olusturma)));
   G.appendChild(h('p', { 'class': 'aciklama' }, o.aciklama));
-  G.appendChild(h('div', { 'class': 'uyari' }, h('strong', 0, 'Güvenlik uyarısı: '),
-    'Bu oyunu bir forum üyesi paylaştı; dosyayı biz barındırmıyoruz ve tek tek test edemiyoruz. İndirdikten sonra çalıştırmadan önce virüs taramasından geçirin. Zararlı bir şey fark ederseniz aşağıdan bildirin.'));
+  G.appendChild(h('p', { 'class': 'not' }, 'Küçük bir hatırlatma: dosyalar üyeler tarafından paylaşılır, burada barındırılmaz. İndirmeden önce “VirusTotal ile tara” bağlantısına göz atmak iyi olur.'));
   var host = ''; try { host = new URL(o.indirme_linki).hostname; } catch (e) {}
   var ok = o.indirme_linki.indexOf('https://') === 0;
   var ul = h('ul', { 'class': 'link-group' },
@@ -227,24 +234,24 @@ async function detay(id) {
     if (!S.u) { duyur('Bildirmek için giriş yapmalısınız.', true); return; }
     var x = (await db.from('forum_bildirimler').insert({ oyun_id: id, neden: $('neden').value })).error;
     if (x) { duyur(x.code === '23505' ? 'Bu oyunu zaten bildirdiniz.' : hm(x), true); return; }
-    duyur('Bildiriminiz alındı. Birkaç kişi bildirirse oyun otomatik gizlenir ve yönetici inceler.');
+    duyur('Teşekkürler, bildiriminiz alındı. Toplulukla ilgilendiğiniz için sağ olun.');
   };
-  G.appendChild(h('details', 0, h('summary', 0, 'Bu oyunu bildir'), rf));
+  G.appendChild(h('details', 0, h('summary', 0, 'Bir sorun mu var? Bu oyunu bildir'), rf));
 
   G.appendChild(h('h3', 0, 'Yorumlar'));
   var cl = h('div'); G.appendChild(cl);
   function yy(ad, tr, m) {
-    return h('article', { 'class': 'yorum' }, h('p', { 'class': 'meta' }, ad + ' · ' + tarih(tr)), h('p', { 'class': 'aciklama' }, m));
+    return h('article', { 'class': 'yorum' }, h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, (ad || '?').charAt(0).toUpperCase()), h('div', { 'class': 'yorum-icerik' }, h('p', { 'class': 'meta' }, ad + ' · ' + tarih(tr)), h('p', { 'class': 'aciklama' }, m)));
   }
   var y = await db.from('forum_yorumlar').select('id,metin,olusturma,forum_profiller(kullanici_adi)').eq('oyun_id', id).order('olusturma');
   var yl = y.data || [];
-  if (!yl.length) cl.appendChild(h('p', { id: 'bos' }, 'Henüz yorum yok.'));
+  if (!yl.length) cl.appendChild(h('p', { id: 'bos' }, 'Henüz yorum yok. İlk yorumu siz yazın, paylaşana teşekkür edin!'));
   yl.forEach(function (c) { cl.appendChild(yy((c.forum_profiller && c.forum_profiller.kullanici_adi) || 'Üye', c.olusturma, c.metin)); });
   if (!S.u) {
-    G.appendChild(h('p', 0, 'Yorum yazmak için ', h('a', { href: '#/giris' }, 'giriş yapın'), '.'));
+    G.appendChild(h('p', 0, 'Sohbete katılmak için ', h('a', { href: '#/giris' }, 'giriş yapın'), '.'));
   } else {
     var ta = h('textarea', { rows: '4', required: '', minlength: '2', maxlength: '1500' });
-    var yf = h('form', 0, alan('yorum', 'Yorumunuz (2-1500 karakter)', ta), h('button', { type: 'submit', 'class': 'btn' }, 'Yorumu gönder'));
+    var yf = h('form', 0, alan('yorum', 'Yorumunuz', ta), h('button', { type: 'submit', 'class': 'btn' }, 'Yorumu gönder'));
     yf.onsubmit = async function (e) {
       e.preventDefault();
       if (MESGUL) return; MESGUL = true;
@@ -254,7 +261,7 @@ async function detay(id) {
       if (x) { duyur(hm(x), true); return; }
       var bos = $('bos'); if (bos) bos.remove();
       cl.appendChild(yy(S.ad, new Date().toISOString(), m));
-      ta.value = ''; ta.focus(); duyur('Yorumunuz eklendi.');
+      ta.value = ''; ta.focus(); duyur('Yorumunuz eklendi, teşekkürler!');
     };
     G.appendChild(yf);
   }
@@ -268,8 +275,7 @@ function yeni() {
     G.appendChild(h('p', 0, 'Oyun paylaşmak için önce ', h('a', { href: '#/giris' }, 'giriş yapın'), ' ya da ', h('a', { href: '#/kayit' }, 'hesap açın'), '.'));
     return t;
   }
-  G.appendChild(h('div', { 'class': 'uyari' }, h('strong', 0, 'Kurallar: '),
-    'Yalnızca tamamen ücretsiz ve virüs içermeyen oyunlar paylaşılabilir. Ücretli, korsan, crack veya hile yazılımı yasaktır. Birkaç üye bildirirse oyun otomatik gizlenir ve yönetici inceler; kurallara uymayan hesaplar kapatılır.'));
+  G.appendChild(h('p', { 'class': 'not' }, 'Herkes rahatça indirebilsin diye yalnızca ücretsiz ve temiz oyunları paylaşalım; korsan, crack ya da hile yazılımı olmasın yeter. Paylaştığınız için teşekkürler!'));
   var bs = h('input', { type: 'text', required: '', minlength: '3', maxlength: '100' });
   var kt = h('select', 0, KAT.map(function (x) { return h('option', { value: x }, x); }));
   var ac2 = h('textarea', { rows: '6', required: '', minlength: '20', maxlength: '3000' });
@@ -278,11 +284,10 @@ function yeni() {
   var f = h('form', { 'class': 'contact-form' },
     alan('baslik', 'Oyunun adı (3-100 karakter)', bs),
     alan('kategori', 'Kategori', kt),
-    alan('aciklama', 'Açıklama (en az 20 karakter): oyun nedir, nasıl oynanır, ekran okuyucuyla durumu', ac2),
+    alan('aciklama', 'Açıklama', ac2, 'En az 20 karakter. Oyun nedir, nasıl oynanır, ekran okuyucuyla durumu nasıl? Başkalarının işine yarayacak ayrıntıları yazın.'),
     alan('link', 'İndirme bağlantısı', li, 'https:// ile başlamalı. GitHub, itch.io, Google Drive, MediaFire gibi bir siteye yüklediğiniz dosyanın doğrudan bağlantısını verin.'),
     alan('vt', 'VirusTotal tarama raporu bağlantısı (isteğe bağlı)', vt, 'Taramayı virustotal.com adresinde yapıp rapor bağlantısını yapıştırırsanız güven artar.'),
-    chk('o1', 'Bu oyun tamamen ücretsizdir; ücretli, korsan veya crack bir yazılım değildir.'),
-    chk('o2', 'Dosyayı virüs taramasından geçirdim; virüs, casus yazılım veya başka zararlı kod içermediğini taahhüt ederim.'),
+    chk('o1', 'Bu oyun ücretsizdir (korsan ya da crack değil) ve bildiğim kadarıyla zararlı içerik barındırmıyor.'),
     h('button', { type: 'submit', 'class': 'btn' }, 'Oyunu paylaş'));
   f.onsubmit = async function (e) {
     e.preventDefault();
@@ -294,7 +299,7 @@ function yeni() {
     }).select('id').single();
     MESGUL = false;
     if (r.error) { duyur(hm(r.error), true); return; }
-    location.hash = '#/oyun/' + r.data.id; duyur('Oyununuz yayınlandı.');
+    location.hash = '#/oyun/' + r.data.id; duyur('Oyununuz yayında, paylaştığınız için teşekkürler!');
   };
   G.appendChild(f);
   return t;
@@ -307,7 +312,7 @@ function giris(kayit) {
   var sf = h('input', { type: 'password', required: '', minlength: '8', autocomplete: kayit ? 'new-password' : 'current-password' });
   var f = h('form', { 'class': 'contact-form' },
     alan('ka', 'Kullanıcı adı (takma ad)', ka, kayit ? '3-20 karakter; yalnızca İngilizce harf, rakam ve alt çizgi. Büyük-küçük harf fark etmez.' : null),
-    alan('sf', 'Şifre', sf, kayit ? 'En az 8 karakter. E-posta kullanılmadığı için şifre sıfırlama yoktur; şifrenizi güvenli bir yere not edin.' : null),
+    alan('sf', 'Şifre', sf, kayit ? 'En az 8 karakter. E-posta istemediğimiz için şifre sıfırlanamıyor; lütfen şifrenizi bir yere not alın.' : null),
     h('button', { type: 'submit', 'class': 'btn' }, kayit ? 'Hesap oluştur' : 'Giriş yap'));
   f.onsubmit = async function (e) {
     e.preventDefault();
@@ -319,9 +324,10 @@ function giris(kayit) {
     MESGUL = false;
     if (r.error) { duyur(hm(r.error), true); return; }
     if (!r.data.session) { duyur('Hesap oluşturuldu ama oturum açılamadı. Site yöneticisi Supabase’de e-posta doğrulamasını kapatmalıdır.', true); return; }
-    await oturum(); hesap(); location.hash = '#/'; duyur('Hoş geldiniz, ' + S.ad + '.');
+    await oturum(); hesap(); location.hash = '#/'; duyur((kayit ? 'Aramıza hoş geldiniz, ' : 'Tekrar hoş geldiniz, ') + S.ad + '!');
   };
   G.appendChild(f);
+  if (kayit) G.appendChild(h('p', { 'class': 'meta' }, 'Hangi bilgilerin saklandığını merak ediyorsanız ', h('a', { href: 'gizlilik.html' }, 'gizlilik politikamıza'), ' göz atabilirsiniz.'));
   G.appendChild(h('p', 0, kayit ? 'Zaten hesabınız var mı? ' : 'Hesabınız yok mu? ',
     h('a', { href: kayit ? '#/giris' : '#/kayit' }, kayit ? 'Giriş yapın' : 'Hesap açın'), '.'));
   return t;
