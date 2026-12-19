@@ -62,6 +62,7 @@ function form(baslik, aciklama, alanlar, tamamEt) {
       if (a.min) e.setAttribute('minlength', a.min);
       if (a.max) e.setAttribute('maxlength', a.max);
       if (a.pattern) e.setAttribute('pattern', a.pattern);
+      if (a.oto) e.setAttribute('autocomplete', a.oto);
       if (a.deger !== undefined) e.value = a.deger;
       el[a.id] = e;
       var row = h('div', { 'class': 'form-row' }, h('label', { 'for': e.id }, a.etiket), e);
@@ -127,6 +128,18 @@ function panel() {
     d.onclick = function () { ac(b.k); };
     ul.appendChild(h('li', 0, d));
   });
+  var sfb = h('button', { type: 'button', 'class': 'panel-dugme' }, 'Şifremi değiştir');
+  sfb.onclick = async function () {
+    var v = await form('Şifremi değiştir', null, [
+      { id: 'a', etiket: 'Yeni şifre', tur: 'password', min: 8, oto: 'new-password', ipucu: 'En az 8 karakter.' },
+      { id: 'b', etiket: 'Yeni şifre (tekrar)', tur: 'password', min: 8, oto: 'new-password' }]);
+    if (!v) return;
+    if (v.a !== v.b) { duyur('İki şifre aynı değil, değiştirilmedi.', true); sfb.focus(); return; }
+    var r = await db.auth.updateUser({ password: v.a });
+    if (r.error) { duyur(hm(r.error), true); sfb.focus(); return; }
+    duyur('Şifren değiştirildi.'); sfb.focus();
+  };
+  ul.appendChild(h('li', 0, sfb));
   var cik = h('button', { type: 'button', 'class': 'btn alt' }, 'Çıkış yap');
   cik.onclick = async function () { await db.auth.signOut(); S.u = null; $('kim').textContent = ''; $('govde').textContent = ''; nav.textContent = ''; girisGoster(); duyur('Çıkış yaptın.'); };
   ul.appendChild(h('li', 0, cik));
