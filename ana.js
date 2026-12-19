@@ -84,5 +84,29 @@
         }
     }
 
+    // Giriş yapılmışsa adı ve "Çıkış yap" düğmesini göster
+    async function hesapGoster() {
+        try {
+            if (!window.supabase) return;
+            var db = window.supabase.createClient(URL_, KEY_);
+            var r = await db.auth.getSession();
+            var s = r.data.session;
+            if (!s) return;
+            var ad = (s.user.user_metadata || {}).kullanici_adi || "Üye";
+            var kutu = document.getElementById("hesap");
+            var yazi = document.getElementById("hesap-ad");
+            var dugme = document.getElementById("cikis");
+            yazi.textContent = "Giriş yapan: " + ad;
+            kutu.hidden = false;
+            dugme.onclick = async function () {
+                await db.auth.signOut();
+                dugme.parentNode.hidden = true;
+                yazi.textContent = "Çıkış yaptın.";
+                yazi.focus();
+            };
+        } catch (e) { console.error(e); }
+    }
+
+    hesapGoster();
     sozGoster(); notGoster(); sonOyunlar();
 })();

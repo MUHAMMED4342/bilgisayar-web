@@ -208,9 +208,12 @@ function listeBolumu(o) {
   }
   async function yukle() {
     sayi.textContent = 'Yükleniyor...';
+    var hataM = '';
     try { rows = await o.yukle(); rows.forEach(function (r) { r._k = o.anahtar(r); }); }
-    catch (e) { rows = []; duyur(hm(e), true); }
+    catch (e) { rows = []; hataM = hm(e); duyur(hataM, true); }
     ciz();
+    if (hataM) sayi.textContent = 'Liste yüklenemedi: ' + hataM;
+    else if (!rows.length) sayi.textContent += ' Özet bölümünde bu türden kayıt görünüyorsa yetki sorunu vardır; yonetim-onarim.sql dosyasını çalıştır.';
   }
   ara.onchange = ciz;
   sec.onchange = function () { secili = sec.value; detayCiz(); };
@@ -265,6 +268,7 @@ function kullanicilar() {
         ['Oyun sayısı', String(r.oyun_sayisi)], ['Yorum sayısı', String(r.yorum_sayisi)],
         ['Durum', (r.yonetici ? 'Yönetici' : 'Üye') + (r.yasakli ? ', yasaklı' : '')]
       ]);
+      if (ben) det.appendChild(h('p', { 'class': 'not' }, 'Bu senin hesabın. Güvenlik için kendini yasaklayamaz, yetkini alamaz ya da hesabını silemezsin. Bu işlemleri görmek için listeden başka bir kullanıcı seç.'));
       dugmeler(det, [
         ['Takma adı değiştir', async function () {
           var v = await form('Takma adı değiştir', 'Giriş adresi de yeni ada göre değişir; kullanıcı bundan sonra yeni adıyla giriş yapar.',
@@ -310,7 +314,7 @@ function oyunlar() {
     baslik: 'Oyunlar',
     aciklama: 'Gizlenmiş oyunlar da burada görünür.',
     yukle: async function () {
-      var r = await db.from('forum_oyunlar').select('id,baslik,kategori,aciklama,indirme_linki,gizli,olusturma,yazar_id,forum_profiller(kullanici_adi)').order('olusturma', { ascending: false }).limit(500);
+      var r = await db.from('forum_oyunlar').select('id,baslik,kategori,aciklama,indirme_linki,gizli,olusturma,yazar_id,forum_profiller!yazar_id(kullanici_adi)').order('olusturma', { ascending: false }).limit(500);
       if (r.error) throw r.error; return r.data;
     },
     anahtar: function (r) { return r.id; },
@@ -372,13 +376,13 @@ function yorumBolumu(tablo, baslik, yuk, metinFn, ustBaslik) {
 }
 function forumYorumlari() {
   yorumBolumu('forum_yorumlar', 'Forum yorumları',
-    function () { return db.from('forum_yorumlar').select('id,metin,olusturma,forum_profiller(kullanici_adi),forum_oyunlar(baslik)').order('olusturma', { ascending: false }).limit(500); },
+    function () { return db.from('forum_yorumlar').select('id,metin,olusturma,forum_profiller!yazar_id(kullanici_adi),forum_oyunlar!oyun_id(baslik)').order('olusturma', { ascending: false }).limit(500); },
     function (r) { return ((r.forum_oyunlar && r.forum_oyunlar.baslik) || 'Oyun') + ' - ' + ad(r.forum_profiller) + ': ' + kisalt(r.metin, 70); },
     function (r) { return (r.forum_oyunlar && r.forum_oyunlar.baslik) || 'Yorum'; });
 }
 function programYorumlari() {
   yorumBolumu('program_yorumlari', 'Program yorumları',
-    function () { return db.from('program_yorumlari').select('id,program_id,metin,olusturma,forum_profiller(kullanici_adi)').order('olusturma', { ascending: false }).limit(500); },
+    function () { return db.from('program_yorumlari').select('id,program_id,metin,olusturma,forum_profiller!yazar_id(kullanici_adi)').order('olusturma', { ascending: false }).limit(500); },
     function (r) { return programAdi(r.program_id) + ' - ' + ad(r.forum_profiller) + ': ' + kisalt(r.metin, 70); },
     function (r) { return programAdi(r.program_id); });
 }
@@ -388,7 +392,7 @@ function programOylari() {
   listeBolumu({
     baslik: 'Program oyları',
     yukle: async function () {
-      var r = await db.from('program_oylari').select('program_id,kullanici_id,oy,forum_profiller(kullanici_adi)').limit(1000);
+      var r = await db.from('program_oylari').select('program_id,kullanici_id,oy,forum_profiller!kullanici_id(kullanici_adi)').limit(1000);
       if (r.error) throw r.error; return r.data;
     },
     anahtar: function (r) { return r.program_id + '|' + r.kullanici_id; },
@@ -414,7 +418,7 @@ function bildirimler() {
     baslik: 'Bildirimler',
     aciklama: 'Bir oyun 3 farklı üye tarafından bildirilirse otomatik gizlenir. İncelemeyi burada yaparsın.',
     yukle: async function () {
-      var r = await db.from('forum_bildirimler').select('oyun_id,kullanici_id,neden,olusturma,forum_oyunlar(baslik,gizli),forum_profiller(kullanici_adi)').order('olusturma', { ascending: false }).limit(500);
+      var r = await db.from('forum_bildirimler').select('oyun_id,kullanici_id,neden,olusturma,forum_oyunlar!oyun_id(baslik,gizli),forum_profiller!kullanici_id(kullanici_adi)').order('olusturma', { ascending: false }).limit(500);
       if (r.error) throw r.error; return r.data;
     },
     anahtar: function (r) { return r.oyun_id + '|' + r.kullanici_id; },
