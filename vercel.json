@@ -1,5 +1,8 @@
 {
   "redirects": [
     { "source": "/oyun-fikirleri.html", "destination": "/oyun-forumu.html", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/yonetim.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
   ]
 }

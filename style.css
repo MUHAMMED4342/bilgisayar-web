@@ -371,3 +371,31 @@ details > :last-child{ margin-bottom: 1.1rem; }
 .bulten-sayfa{ max-width: 44rem; }
 .btn[aria-pressed="true"]{ background: var(--mavi); border-color: var(--mavi); color: var(--kagit); }
 .yorum-icerik .btn{ min-height: 40px; margin-top: .4rem; }
+
+/* ---------- Yönetim paneli ---------- */
+.yonetim #bolumler .forum-menu{ margin-bottom: 1.5rem; }
+.panel-dugme{
+  display: inline-flex; align-items: center; min-height: 48px; padding: .5em 1.2em;
+  border-radius: 999px; background: var(--yuzey); border: 2px solid var(--cizgi);
+  color: var(--murekkep); font: inherit; font-weight: 700; cursor: pointer;
+}
+.panel-dugme:hover{ border-color: var(--mavi); color: var(--mavi); }
+.panel-dugme[aria-current="page"]{ background: var(--murekkep); border-color: var(--murekkep); color: var(--kagit); }
+.yonetim h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin: .4rem 0 .6rem; }
+select.liste{ min-height: 0; padding: .35rem; border-radius: 14px; margin: .4rem 0 1.2rem; }
+select.liste option{ padding: .45em .6em; border-radius: 8px; }
+.ayrinti{ display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .3rem 1.2rem; margin: .5rem 0 1rem; }
+.ayrinti dt{ font-weight: 700; color: var(--yumusak); }
+.ayrinti dd{ margin: 0; overflow-wrap: anywhere; }
+.kartlar{ list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.kartlar li{ margin: 0; background: var(--yuzey); border: 2px solid var(--cizgi); border-radius: 20px; padding: 1rem 1.2rem; display: flex; flex-direction: column-reverse; gap: .2rem; }
+.kartlar strong{ font: 800 2rem/1 var(--baslik); }
+.btn.tehlike{ background: transparent; border-color: var(--hata); color: var(--hata); }
+.btn.tehlike:hover{ background: var(--hata); color: var(--kagit); }
+dialog{
+  border: 2px solid var(--cizgi); border-radius: 20px; background: var(--yuzey); color: var(--murekkep);
+  padding: 1.5rem; width: min(36rem, 92vw);
+}
+dialog::backdrop{ background: rgba(13,15,46,.65); }
+dialog h2{ font-size: 1.5rem; margin-top: 0; }
+@media (max-width: 560px){ .ayrinti{ grid-template-columns: 1fr; } }
