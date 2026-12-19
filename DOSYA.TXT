@@ -1,3 +1,22 @@
-insert into ziyaret_log(oturum, zaman)
-select 'eski-ziyaret', now() - interval '2 days'
-from generate_series(1, 500);
+Konu: Oyun Forumu açıldı, ilk oyunlar geldi
+
+Merhaba,
+
+Hazırlığını uzun zamandır sürdürdüğüm Oyun Forumu açıldı. Ekran okuyucuyla rahat kullanılan, ücretsiz oyunların paylaşıldığı küçük bir topluluk.
+
+Forumda neler yapabilirsin?
+• E-posta vermeden, yalnızca kullanıcı adı ve şifreyle hesap açabilirsin.
+• Beğendiğin ücretsiz oyunları açıklamasıyla birlikte paylaşabilirsin.
+• Başkalarının paylaştığı oyunları indirebilir, beğenebilir ve yorumlayabilirsin.
+
+Forumdaki ilk oyunlar:
+• GameLounge (Masa ve Kart Oyunları), paylaşan muhammed_ali, 14 Aralık 2026.
+• AmongUs (Strateji), paylaşan muhammed_ali.
+• Granny: Audio Game (Macera), paylaşan muhammed_ali.
+
+Bültene abone olduğun için forumdaki yeni oyunlardan da ilk sen haberdar olacaksın. Bir oyun bulursan paylaşmayı unutma.
+
+Foruma göz atmak için: https://muhammedali-indir.vercel.app/oyun-forumu.html
+
+İyi oyunlar,
+Muhammed Ali

@@ -361,3 +361,13 @@ details > :last-child{ margin-bottom: 1.1rem; }
   .dalga .pa{ animation: none; }
   *{ transition-duration: 0.001ms !important; }
 }
+
+/* ---------- Sadeleştirilmiş sayfa yapısı ---------- */
+.kahraman.kucuk{ padding: clamp(1.8rem, 4vw, 3rem) 0 1rem; }
+.kahraman.kucuk .kap{ display: block; }
+.kahraman.kucuk h1{ font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.kahraman.kucuk p.giris{ margin-bottom: 0; }
+.bolum.kucuk{ padding: 1.5rem 0 2rem; }
+.bulten-sayfa{ max-width: 44rem; }
+.btn[aria-pressed="true"]{ background: var(--mavi); border-color: var(--mavi); color: var(--kagit); }
+.yorum-icerik .btn{ min-height: 40px; margin-top: .4rem; }
