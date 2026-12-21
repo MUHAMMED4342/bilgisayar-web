@@ -32,9 +32,18 @@
     async function notGoster() {
         var alan = document.getElementById("site-notu-mesaji");
         try {
-            var yanit = await fetch("mesaj.txt", { cache: "no-store" });
-            if (!yanit.ok) throw new Error("Not dosyası yüklenemedi.");
-            var mesaj = (await yanit.text()).trim();
+            var mesaj = null;
+            if (window.supabase) {
+                var r = await window.supabase.createClient(URL_, KEY_).from("site_ayarlari")
+                    .select("deger").eq("anahtar", "duyuru").maybeSingle();
+                if (!r.error && r.data) mesaj = r.data.deger.trim();
+            }
+            if (mesaj === null) {
+                var yanit = await fetch("mesaj.txt", { cache: "no-store" });
+                if (!yanit.ok) throw new Error("Not dosyası yüklenemedi.");
+                mesaj = (await yanit.text()).trim();
+            }
+            alan.style.whiteSpace = "pre-wrap";
             if (!mesaj) throw new Error("Not dosyası boş.");
             alan.textContent = mesaj;
         } catch (hata) {
@@ -49,10 +58,11 @@
         try {
             if (!window.supabase) throw new Error("Veritabanı yok");
             var db = window.supabase.createClient(URL_, KEY_);
-            var r = await db.from("forum_oyun_listesi").select("id,baslik,kategori,kullanici_adi")
+            var r = await db.from("forum_oyun_listesi").select("id,yazar_id,baslik,kategori,kullanici_adi")
                 .order("olusturma", { ascending: false }).limit(3);
             if (r.error) throw r.error;
             if (!r.data.length) { paragraf("Henüz paylaşılan oyun yok."); return; }
+            await adminleriYukle(db);
             alan.textContent = "";
             var ul = document.createElement("ul");
             ul.className = "oyun-listesi";
@@ -71,7 +81,9 @@
                 kat.className = "kat";
                 kat.textContent = o.kategori;
                 meta.appendChild(kat);
-                meta.appendChild(document.createTextNode("Paylaşan " + o.kullanici_adi + "."));
+                meta.appendChild(document.createTextNode("Paylaşan " + o.kullanici_adi + " "));
+                var rz = rozet(o.yazar_id);
+                if (rz) meta.appendChild(rz);
                 kutu.appendChild(h3);
                 kutu.appendChild(meta);
                 li.appendChild(kutu);
@@ -92,6 +104,8 @@
             var r = await db.auth.getSession();
             var s = r.data.session;
             if (!s) return;
+            var baglar = document.getElementById("giris-linkleri");
+            baglar.hidden = true;
             var ad = (s.user.user_metadata || {}).kullanici_adi || "Üye";
             var kutu = document.getElementById("hesap");
             var yazi = document.getElementById("hesap-ad");
@@ -101,6 +115,7 @@
             dugme.onclick = async function () {
                 await db.auth.signOut();
                 dugme.parentNode.hidden = true;
+                baglar.hidden = false;
                 yazi.textContent = "Çıkış yaptın.";
                 yazi.focus();
             };

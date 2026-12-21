@@ -49,6 +49,7 @@ function ozetYazi(x) {
 /* ---------- Liste ---------- */
 async function liste() {
   var alan = $('liste');
+  await programlariYukle(db);
   var ps = PROGRAMLAR.filter(function (p) { return p.kat === mod; });
   var ul = h('ul', { 'class': 'oyun-listesi' });
   var metalar = {};
@@ -78,6 +79,7 @@ async function oturum() {
 
 async function detay() {
   var id = new URLSearchParams(location.search).get('id') || '';
+  await programlariYukle(db);
   var p = bul(id), G = $('p-icerik'), t = $('p-baslik');
   if (!p) {
     t.textContent = 'Program bulunamadı';
@@ -87,14 +89,16 @@ async function detay() {
   document.title = p.ad + ' - Programlar Sitesi';
   t.textContent = p.ad + (p.tur ? ' ' + p.tur : '');
   $('p-kisa').textContent = p.kisa;
+  if (p.aciklama) G.appendChild(h('div', 0, h('h2', 0, 'Açıklama'), h('p', { 'class': 'aciklama' }, p.aciklama)));
   if (p.ek) G.appendChild(h('p', 0, p.ek));
   G.appendChild(h('ul', { 'class': 'link-group' },
     h('li', 0, h('a', { 'class': 'download-link', href: p.indir }, p.etiket, h('span', { 'class': 'gizli' }, ': ' + p.ad))),
-    h('li', 0, h('a', { 'class': 'secondary-link', href: p.kaynak, target: '_blank', rel: 'noopener noreferrer' }, 'Kaynak kodu (GitHub)', h('span', { 'class': 'gizli' }, ': ' + p.ad + ', yeni sekmede açılır')))));
+    p.kaynak && h('li', 0, h('a', { 'class': 'secondary-link', href: p.kaynak, target: '_blank', rel: 'noopener noreferrer' }, 'Kaynak kodu (GitHub)', h('span', { 'class': 'gizli' }, ': ' + p.ad + ', yeni sekmede açılır')))));
   t.focus();
 
   if (!db) { G.appendChild(h('p', 0, 'Yorumlar şu an yüklenemedi.')); return; }
   await oturum();
+  await adminleriYukle(db);
 
   /* Beğeni / beğenmeme */
   var say = { b: 0, d: 0 }, oy = 0;
@@ -135,7 +139,7 @@ async function detay() {
   var cl = h('div'); G.appendChild(cl);
   function yy(c) {
     var ad = (c.forum_profiller && c.forum_profiller.kullanici_adi) || 'Üye';
-    var ic = h('div', { 'class': 'yorum-icerik' }, h('p', { 'class': 'meta' }, ad + ', ' + tarih(c.olusturma)), h('p', { 'class': 'aciklama' }, c.metin));
+    var ic = h('div', { 'class': 'yorum-icerik' }, h('p', { 'class': 'meta' }, ad, ' ', rozet(c.yazar_id), ', ' + tarih(c.olusturma)), h('p', { 'class': 'aciklama' }, c.metin));
     var a = h('article', { 'class': 'yorum' }, h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, ad.charAt(0).toUpperCase()), ic);
     if (S.u && c.yazar_id === S.u.id) {
       var sb = h('button', { type: 'button', 'class': 'btn alt' }, 'Yorumu sil');

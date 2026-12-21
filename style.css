@@ -399,3 +399,5 @@ dialog{
 dialog::backdrop{ background: rgba(13,15,46,.65); }
 dialog h2{ font-size: 1.5rem; margin-top: 0; }
 @media (max-width: 560px){ .ayrinti{ grid-template-columns: 1fr; } }
+
+.rozet{ display: inline-block; margin: 0 .4rem; padding: 0 .5rem; border-radius: 6px; background: #FFB400; color: #15173F; font-weight: 700; font-size: .85rem; }

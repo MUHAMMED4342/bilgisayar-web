@@ -24,6 +24,7 @@
 </main>
 <footer class="alt-bilgi"><div class="kap"><nav aria-label="Alt bağlantılar"><ul class="alt-menu"><li><a href="gizlilik.html">Gizlilik politikası</a></li><li><a href="https://github.com/MUHAMMED4342/bilgisayar-web" target="_blank" rel="noopener noreferrer">Kaynak kodu (GitHub)<span class="gizli"> (yeni sekmede açılır)</span></a></li></ul></nav><p>Sorunlu bir paylaşım görürsen oyun sayfasından bildirebilirsin.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="rozet.js"></script>
 <script>
 (function () {
 'use strict';
@@ -167,7 +168,7 @@ async function liste(s, k, sira, q) {
       h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, (o.kullanici_adi || '?').charAt(0).toUpperCase()),
       h('div', { 'class': 'oyun-icerik' },
       h('h3', 0, h('a', { href: '#/oyun/' + o.id }, o.baslik)),
-      h('p', { 'class': 'meta' }, h('span', { 'class': 'kat' }, o.kategori), 'Paylaşan ' + o.kullanici_adi + ', ' + tarih(o.olusturma) + ', ' + o.begeni + ' beğeni, ' + o.yorum_sayisi + ' yorum.'),
+      h('p', { 'class': 'meta' }, h('span', { 'class': 'kat' }, o.kategori), 'Paylaşan ' + o.kullanici_adi, ' ', rozet(o.yazar_id), ', ' + tarih(o.olusturma) + ', ' + o.begeni + ' beğeni, ' + o.yorum_sayisi + ' yorum.'),
       h('p', 0, kisalt(o.aciklama, 160)))));
   });
   G.appendChild(ul);
@@ -190,7 +191,7 @@ async function detay(id) {
   }
   var o = r.data;
   t.textContent = o.baslik; document.title = o.baslik + ' - Oyun Forumu';
-  G.appendChild(h('p', { 'class': 'meta' }, h('span', { 'class': 'kat' }, o.kategori), 'Paylaşan ' + o.kullanici_adi + ', ' + tarih(o.olusturma) + '.'));
+  G.appendChild(h('p', { 'class': 'meta' }, h('span', { 'class': 'kat' }, o.kategori), 'Paylaşan ' + o.kullanici_adi, ' ', rozet(o.yazar_id), ', ' + tarih(o.olusturma) + '.'));
   G.appendChild(h('p', { 'class': 'aciklama' }, o.aciklama));
   G.appendChild(h('p', { 'class': 'not' }, 'Dosyalar üyeler tarafından paylaşılır, burada barındırılmaz. İndirdikten sonra kendi antivirüs programınla kontrol etmeni öneririm.'));
   var host = ''; try { host = new URL(o.indirme_linki).hostname; } catch (e) {}
@@ -242,13 +243,13 @@ async function detay(id) {
 
   G.appendChild(h('h3', 0, 'Yorumlar'));
   var cl = h('div'); G.appendChild(cl);
-  function yy(ad, tr, m) {
-    return h('article', { 'class': 'yorum' }, h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, (ad || '?').charAt(0).toUpperCase()), h('div', { 'class': 'yorum-icerik' }, h('p', { 'class': 'meta' }, ad + ', ' + tarih(tr)), h('p', { 'class': 'aciklama' }, m)));
+  function yy(yazar, ad, tr, m) {
+    return h('article', { 'class': 'yorum' }, h('span', { 'class': 'avatar', 'aria-hidden': 'true' }, (ad || '?').charAt(0).toUpperCase()), h('div', { 'class': 'yorum-icerik' }, h('p', { 'class': 'meta' }, ad, ' ', rozet(yazar), ', ' + tarih(tr)), h('p', { 'class': 'aciklama' }, m)));
   }
-  var y = await db.from('forum_yorumlar').select('id,metin,olusturma,forum_profiller(kullanici_adi)').eq('oyun_id', id).order('olusturma');
+  var y = await db.from('forum_yorumlar').select('id,yazar_id,metin,olusturma,forum_profiller(kullanici_adi)').eq('oyun_id', id).order('olusturma');
   var yl = y.data || [];
   if (!yl.length) cl.appendChild(h('p', { id: 'bos' }, 'Henüz yorum yok. İlk yorumu sen yaz.'));
-  yl.forEach(function (c) { cl.appendChild(yy((c.forum_profiller && c.forum_profiller.kullanici_adi) || 'Üye', c.olusturma, c.metin)); });
+  yl.forEach(function (c) { cl.appendChild(yy(c.yazar_id, (c.forum_profiller && c.forum_profiller.kullanici_adi) || 'Üye', c.olusturma, c.metin)); });
   if (!S.u) {
     G.appendChild(h('p', 0, 'Yorum yazmak için ', h('a', { href: '#/giris' }, 'giriş yap'), '.'));
   } else {
@@ -262,7 +263,7 @@ async function detay(id) {
       MESGUL = false;
       if (x) { duyur(hm(x), true); return; }
       var bos = $('bos'); if (bos) bos.remove();
-      cl.appendChild(yy(S.ad, new Date().toISOString(), m));
+      cl.appendChild(yy(S.u.id, S.ad, new Date().toISOString(), m));
       ta.value = ''; ta.focus(); duyur('Yorumun eklendi.');
     };
     G.appendChild(yf);
@@ -346,7 +347,7 @@ async function route() {
   if (t) t.focus();
 }
 window.addEventListener('hashchange', route);
-(async function () { await oturum(); hesap(); route(); })();
+(async function () { await oturum(); await adminleriYukle(db); hesap(); route(); })();
 })();
 </script>
 </body>

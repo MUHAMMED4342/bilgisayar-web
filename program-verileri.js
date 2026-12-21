@@ -1,12 +1,4 @@
-// Yeni program eklemek için aşağıya bir satır ekle.
-//   id     : adres ve oy/yorum kaydı için benzersiz kısa ad (küçük harf, rakam, tire). Sonradan değiştirme.
-//   kat    : "program" ya da "eklenti"
-//   ad     : görünen ad
-//   tur    : sürüm (isteğe bağlı)
-//   kisa   : tek cümlelik açıklama
-//   ek     : ek not (isteğe bağlı)
-//   indir  : indirme bağlantısı, etiket : indirme düğmesindeki yazı
-//   kaynak : GitHub bağlantısı
+// Programlar artık yönetim panelinden eklenir. Aşağıdaki liste yalnızca veritabanına ulaşılamazsa gösterilir.
 var PROGRAMLAR = [
   { id: "kara-borsa", kat: "program", ad: "Kara Borsa Oyunu", tur: "v6.2",
     kisa: "Karanlık maddeler alıp satarak zenginleşmeye çalıştığın bir ticaret simülasyonu.",
@@ -40,3 +32,11 @@ var PROGRAMLAR = [
     indir: "https://github.com/MUHAMMED4342/NVDA_eklentileri/raw/refs/heads/main/konusma_gecmisi.nvda-addon", etiket: "Eklentiyi indir (.nvda-addon)",
     kaynak: "https://github.com/MUHAMMED4342/NVDA_eklentileri" }
 ];
+
+async function programlariYukle(db) {
+  if (!db) return;
+  try {
+    var r = await db.from('programlar').select('*').order('sira').order('olusturma');
+    if (!r.error) PROGRAMLAR = r.data;
+  } catch (e) { console.error(e); }
+}

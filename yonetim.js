@@ -9,6 +9,8 @@ var S = { u: null, ad: null };
 var KAT = ['Aksiyon','Macera','Korku ve Gerilim','Bulmaca','Strateji','Rol Yapma (RPG)','Yarış','Simülasyon','Spor','Dövüş','Nişancı (FPS ve TPS)','Hayatta Kalma','Açık Dünya','Platform','Kelime ve Bilgi','Masa ve Kart Oyunları','Zeka ve Mantık','Eğitici Oyunlar','Çevrim İçi ve Çok Oyunculu','Tek Oyunculu','Sesli Oyunlar','Bağımsız Oyunlar (Indie)','Retro ve Klasik Oyunlar','Diğer'];
 var BOL = [
   { k: 'ozet', ad: 'Özet', f: ozet },
+  { k: 'program', ad: 'Programlar', f: programlar },
+  { k: 'duyurum', ad: 'Duyuru', f: duyuruDuzenle },
   { k: 'kullanici', ad: 'Kullanıcılar', f: kullanicilar },
   { k: 'oyun', ad: 'Oyunlar', f: oyunlar },
   { k: 'yorum', ad: 'Forum yorumları', f: forumYorumlari },
@@ -115,6 +117,7 @@ async function basla() {
     return;
   }
   $('giris-alani').textContent = '';
+  await programlariYukle(db);
   panel();
 }
 
@@ -250,6 +253,90 @@ async function ozet() {
   var y = h('button', { type: 'button', 'class': 'btn alt' }, 'Yenile');
   y.onclick = function () { ozet(); duyur('Özet yenilendi.'); };
   G.appendChild(y);
+  t.focus();
+}
+
+/* ---------- Programlar ---------- */
+function kisaAd(s) {
+  var tr = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' };
+  return s.toLocaleLowerCase('tr-TR').replace(/[çğıöşü]/g, function (c) { return tr[c]; })
+    .replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
+}
+function programAlanlari(p) {
+  p = p || {};
+  return [
+    { id: 'ad', etiket: 'Program adı', deger: p.ad || '', min: 2, max: 120 },
+    { id: 'kat', etiket: 'Tür', tur: 'select', secenekler: ['program', 'eklenti'], deger: p.kat || 'program' },
+    { id: 'tur', etiket: 'Sürüm (isteğe bağlı)', deger: p.tur || '', zorunlu: false, max: 30 },
+    { id: 'kisa', etiket: 'Mini özet', deger: p.kisa || '', min: 5, max: 300, ipucu: 'Listede görünen kısa açıklama.' },
+    { id: 'aciklama', etiket: 'Ana açıklama', tur: 'textarea', deger: p.aciklama || '', zorunlu: false, max: 10000, ipucu: 'Programın kendi sayfasında görünür.' },
+    { id: 'ek', etiket: 'Ek not (isteğe bağlı)', deger: p.ek || '', zorunlu: false, max: 500 },
+    { id: 'indir', etiket: 'İndirme bağlantısı', tur: 'url', deger: p.indir || '', pattern: 'https://.+', max: 500 },
+    { id: 'etiket', etiket: 'İndirme bağlantısının yazısı', deger: p.etiket || 'Programı indir', max: 80 },
+    { id: 'kaynak', etiket: 'Kaynak kodu bağlantısı (isteğe bağlı)', tur: 'url', deger: p.kaynak || '', zorunlu: false, pattern: 'https://.+', max: 500 }
+  ];
+}
+function programKaydi(v) {
+  var o = {};
+  Object.keys(v).forEach(function (k) { o[k] = v[k].trim(); });
+  return o;
+}
+function programlar() {
+  listeBolumu({
+    baslik: 'Programlar',
+    yukle: async function () {
+      var r = await db.from('programlar').select('*').order('sira').order('olusturma');
+      if (r.error) throw r.error;
+      PROGRAMLAR = r.data; return r.data.slice();
+    },
+    anahtar: function (r) { return r.id; },
+    metin: function (r) { return r.ad + ' - ' + r.kat; },
+    ust: function (kutu, c) {
+      var b = h('button', { type: 'button', 'class': 'btn' }, 'Yeni program ekle');
+      b.onclick = async function () {
+        var v = await form('Yeni program ekle', null, programAlanlari(), 'Ekle');
+        if (!v) return;
+        var o = programKaydi(v);
+        o.id = kisaAd(o.ad) || 'program-' + Date.now();
+        c.islem(async function () {
+          var e = (await db.from('programlar').insert(o)).error;
+          if (e && e.code === '23505') return { message: 'Bu adla bir program zaten var.' };
+          return e;
+        }, 'Program eklendi.');
+      };
+      kutu.insertBefore(b, kutu.firstChild);
+    },
+    detay: function (r, det, c) {
+      bilgi(det, r.ad, [['Mini özet', r.kisa], ['Ana açıklama', r.aciklama || 'Yok', true], ['İndirme bağlantısı', r.indir]]);
+      dugmeler(det, [
+        ['Düzenle', async function () {
+          var v = await form('Programı düzenle', null, programAlanlari(r));
+          if (v) c.islem(async function () { return sonuc(await db.from('programlar').update(programKaydi(v)).eq('id', r.id).select('id')); }, 'Program güncellendi.', true);
+        }],
+        ['Sil', async function () {
+          if (!(await onay('Programı sil', r.ad + ' siteden kaldırılacak.', 'Sil'))) return;
+          c.islem(async function () { return sonuc(await db.from('programlar').delete().eq('id', r.id).select('id')); }, 'Program silindi.');
+        }, 'tehlike']
+      ]);
+    }
+  });
+}
+
+/* ---------- Duyuru ---------- */
+async function duyuruDuzenle() {
+  var G = $('govde'); G.textContent = '';
+  var t = h('h2', { tabindex: '-1' }, 'Duyuru'); G.appendChild(t);
+  var r = await db.from('site_ayarlari').select('deger').eq('anahtar', 'duyuru').maybeSingle();
+  if (r.error) { duyur(hm(r.error), true); return; }
+  var ta = h('textarea', { id: 'duyuru-metni', rows: '8', maxlength: '3000' });
+  ta.value = r.data ? r.data.deger : '';
+  var b = h('button', { type: 'button', 'class': 'btn' }, 'Duyuruyu kaydet');
+  b.onclick = async function () {
+    var e = sonuc(await db.from('site_ayarlari').upsert({ anahtar: 'duyuru', deger: ta.value.trim() }).select('anahtar'));
+    duyur(e ? hm(e) : 'Duyuru kaydedildi.', !!e);
+  };
+  G.appendChild(h('div', { 'class': 'form-row' }, h('label', { 'for': 'duyuru-metni' }, 'Ana sayfadaki "Siteden not" metni'), ta));
+  G.appendChild(b);
   t.focus();
 }
 
