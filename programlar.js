@@ -161,7 +161,7 @@ async function detay() {
   yl.forEach(function (c) { cl.appendChild(yy(c)); });
 
   if (!S.u) {
-    G.appendChild(h('p', 0, 'Yorum yazmak ve oy vermek için ', h('a', { href: 'oyun-forumu.html#/giris' }, 'giriş yap'), ' ya da ', h('a', { href: 'oyun-forumu.html#/kayit' }, 'hesap aç'), '. Forum hesabı burada da geçerli.'));
+    G.appendChild(h('p', 0, 'Yorum yazmak ve oy vermek için ', h('a', { href: 'oyun-forumu.html?don=' + encodeURIComponent('program.html?id=' + id) + '#/giris' }, 'giriş yap'), ' ya da ', h('a', { href: 'oyun-forumu.html?don=' + encodeURIComponent('program.html?id=' + id) + '#/kayit' }, 'hesap aç'), '. Forum hesabı burada da geçerli.'));
   } else {
     var ta = h('textarea', { id: 'yorum', rows: '4', required: '', minlength: '2', maxlength: '1500' });
     var f = h('form', 0, h('div', { 'class': 'form-row' }, h('label', { 'for': 'yorum' }, 'Yorumun'), ta),
