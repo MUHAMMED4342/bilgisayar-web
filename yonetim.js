@@ -341,19 +341,31 @@ async function duyuruDuzenle() {
 }
 
 /* ---------- Kullanıcılar ---------- */
+function yasakOzeti(b) {
+  var l = [['site', 'site'], ['oyun', 'oyun'], ['sohbet', 'sohbet']].filter(function (k) { return b[k[0]]; }).map(function (k) { return k[1]; });
+  return l.length ? ' (yasak: ' + l.join(' ve ') + ')' : '';
+}
 function kullanicilar() {
   listeBolumu({
     baslik: 'Kullanıcılar',
     aciklama: 'Takma ad, şifre, yasak ve yönetici işlemleri. Hesabı silmek ona bağlı her şeyi de siler.',
-    yukle: async function () { var r = await db.rpc('admin_kullanicilar'); if (r.error) throw r.error; return r.data; },
+    yukle: async function () {
+      var r = await db.rpc('admin_kullanicilar'); if (r.error) throw r.error;
+      var y = await db.rpc('admin_yasaklar'); if (y.error) throw y.error;
+      var m = {}; y.data.forEach(function (x) { m[x.id] = x; });
+      r.data.forEach(function (x) { x.ban = m[x.id] || {}; });
+      return r.data;
+    },
     anahtar: function (r) { return r.id; },
-    metin: function (r) { return r.kullanici_adi + (r.yonetici ? ' (yönetici)' : '') + (r.yasakli ? ' (yasaklı)' : '') + ' - ' + r.oyun_sayisi + ' oyun, ' + r.yorum_sayisi + ' yorum'; },
+    metin: function (r) { return r.kullanici_adi + (r.yonetici ? ' (yönetici)' : '') + yasakOzeti(r.ban) + ' - ' + r.oyun_sayisi + ' oyun, ' + r.yorum_sayisi + ' yorum'; },
     detay: function (r, det, c) {
       var ben = r.id === S.u.id;
       bilgi(det, r.kullanici_adi, [
         ['Kayıt tarihi', tarih(r.olusturma)], ['Son giriş', tarih(r.son_giris)],
         ['Oyun sayısı', String(r.oyun_sayisi)], ['Yorum sayısı', String(r.yorum_sayisi)],
-        ['Durum', (r.yonetici ? 'Yönetici' : 'Üye') + (r.yasakli ? ', yasaklı' : '')]
+        ['Durum', (r.yonetici ? 'Yönetici' : 'Üye') + yasakOzeti(r.ban)],
+        ['Yasak bitişi', r.yasakli ? (r.ban.bitis ? tarih(r.ban.bitis * 1000) : 'Süresiz') : 'Yasak yok'],
+        ['Yasak sebebi', r.ban.sebep || 'Yok']
       ]);
       if (ben) det.appendChild(h('p', { 'class': 'not' }, 'Bu senin hesabın. Güvenlik için kendini yasaklayamaz, yetkini alamaz ya da hesabını silemezsin. Bu işlemleri görmek için listeden başka bir kullanıcı seç.'));
       dugmeler(det, [
@@ -367,8 +379,22 @@ function kullanicilar() {
             [{ id: 'sf', etiket: 'Yeni şifre', tur: 'text', min: 8, ipucu: 'En az 8 karakter. Kutu açık yazıldığı için ekran okuyucuyla kontrol edebilirsin.' }]);
           if (v) c.islem(async function () { return (await db.rpc('admin_sifre_belirle', { p_id: r.id, p_sifre: v.sf })).error; }, 'Şifre değiştirildi.', true);
         }],
-        ben ? null : [r.yasakli ? 'Yasağı kaldır' : 'Yasakla', function () {
-          c.islem(async function () { return (await db.rpc('admin_yasakla', { p_id: r.id, p_durum: !r.yasakli })).error; }, r.yasakli ? 'Yasak kaldırıldı.' : 'Kullanıcı yasaklandı.', true);
+        ben ? null : ['Yasak ayarları', async function () {
+          var sureler = { 'Süresiz': null, '1 saat': 1, '1 gün': 24, '1 hafta': 168, '30 gün': 720 };
+          if (r.yasakli && r.ban.bitis) sureler['Mevcut bitiş kalsın'] = -1;
+          var durum = function (id, etiket, acik) {
+            return { id: id, etiket: etiket, tur: 'select', secenekler: ['serbest', 'yasaklı'], deger: acik ? 'yasaklı' : 'serbest' };
+          };
+          var v = await form('Yasak ayarları: ' + r.kullanici_adi, 'Hepsini serbest yaparsan yasak kalkar.', [
+            durum('site', 'Site', r.ban.site), durum('oyun', 'Oyun', r.ban.oyun), durum('sohbet', 'Oyun sohbeti', r.ban.sohbet),
+            { id: 'sure', etiket: 'Süre', tur: 'select', secenekler: Object.keys(sureler),
+              deger: sureler['Mevcut bitiş kalsın'] === -1 ? 'Mevcut bitiş kalsın' : 'Süresiz' },
+            { id: 'sebep', etiket: 'Sebep (isteğe bağlı)', deger: r.ban.sebep || '', zorunlu: false, max: 200 }]);
+          if (!v) return;
+          c.islem(async function () {
+            return (await db.rpc('admin_yasak_ayarla', { p_id: r.id, p_site: v.site === 'yasaklı', p_oyun: v.oyun === 'yasaklı',
+              p_sohbet: v.sohbet === 'yasaklı', p_saat: sureler[v.sure], p_sebep: v.sebep })).error;
+          }, 'Yasak ayarları kaydedildi.', true);
         }],
         ben ? null : [r.yonetici ? 'Yönetici yetkisini al' : 'Yönetici yap', async function () {
           if (!(await onay(r.yonetici ? 'Yetkiyi al' : 'Yönetici yap', r.kullanici_adi + (r.yonetici ? ' artık yönetici olmayacak.' : ' tüm yönetim işlemlerini yapabilecek.')))) return;
